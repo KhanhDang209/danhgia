@@ -1,0 +1,3543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đánh giá Công chức Viên chức &amp; Chấm điểm Viên chức - THPT Hồng Ngự 3</title>
+  <meta name="description" content="Hệ thống đánh giá công chức viên chức, chấm điểm viên chức 4 quý và quản trị KPI tại Trường THPT Hồng Ngự 3, Sở GD&ĐT tỉnh Đồng Tháp." />
+  <meta name="keywords" content="đánh giá công chức viên chức, đánh giá viên chức, chấm điểm viên chức, quản trị KPI, THPT Hồng Ngự 3, Đồng Tháp" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Đánh giá Công chức Viên chức &amp; Chấm điểm Viên chức - THPT Hồng Ngự 3" />
+  <meta property="og:description" content="Hệ thống đánh giá công chức viên chức, chấm điểm viên chức 4 quý và quản trị KPI tại Trường THPT Hồng Ngự 3." />
+  <style>
+    /* =====================================================================
+       GIAO DIỆN PHẲNG HỢP NHẤT - XANH DƯƠNG NHẠT, NỀN TRẮNG, CHỮ ĐEN
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-50: #f0f7ff;
+      --blue-100: #eaf4fc;
+      --blue-200: #bae6fd;
+      --blue-300: #93c5fd;
+      --blue-400: #60a5fa;
+      --black: #111111;
+      --gray-600: #333333;
+      --border: #93c5fd;
+      --border-soft: #bfdbfe;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: Arial, "Segoe UI", sans-serif;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--black);
+      background: var(--white);
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea { font-family: inherit; font-size: 13px; color: var(--black); }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--black);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn:hover:not(:disabled) { background: var(--blue-100); border-color: var(--blue-400); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--blue-200);
+      border-color: var(--blue-400);
+      color: var(--black);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--blue-300); border-color: var(--blue-400); }
+    .btn-light {
+      background: var(--blue-100);
+      border-color: var(--border);
+      color: var(--black);
+    }
+    .btn-sm { padding: 4px 9px; font-size: 12px; }
+    .btn-xs { padding: 2px 7px; font-size: 11.5px; }
+
+    .form-control {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--white);
+      color: var(--black);
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--blue-400); }
+    .form-control:disabled { background: var(--blue-50); color: var(--gray-600); }
+    .form-group { margin-bottom: 10px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; color: var(--black); }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--blue-100);
+      color: var(--black);
+      white-space: nowrap;
+    }
+    .tag-strong { background: var(--blue-200); border-color: var(--blue-400); }
+
+    /* Toast */
+    #toast-box {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 360px;
+    }
+    .toast {
+      background: var(--blue-200);
+      color: var(--black);
+      border: 1px solid var(--blue-400);
+      padding: 9px 13px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       MÀN HÌNH ĐĂNG NHẬP HỢP NHẤT (CHUYỂN ĐỔI ĐÁNH GIÁ <-> QUẢN TRỊ)
+       ===================================================================== */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: var(--white);
+    }
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 20px 18px;
+      background: var(--white);
+    }
+    .login-head {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--blue-300);
+      margin-bottom: 14px;
+    }
+    .portal-switch {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      margin-bottom: 12px;
+      padding: 3px;
+      background: var(--blue-50);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+    }
+    .portal-btn {
+      padding: 7px 6px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gray-600);
+    }
+    .portal-btn.active {
+      background: var(--blue-200);
+      border-color: var(--blue-400);
+      color: var(--black);
+    }
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .role-tab {
+      padding: 7px 6px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--white);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--black);
+    }
+    .role-tab.active {
+      background: var(--blue-200);
+      border-color: var(--blue-400);
+    }
+    .login-err {
+      background: var(--blue-100);
+      border: 1px solid var(--blue-400);
+      padding: 7px 9px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      border-radius: 3px;
+    }
+
+    /* =====================================================================
+       TOPBAR & FULL-WIDTH WORKSPACE
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      width: 100%;
+      padding: 0 10px;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .brand { font-size: 14px; font-weight: 700; color: var(--black); }
+    .nav-tabs { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 12px 12px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-600);
+    }
+    .nav-btn:hover { color: var(--black); background: var(--blue-50); }
+    .nav-btn.active { color: var(--black); border-bottom-color: var(--blue-400); background: var(--blue-200); }
+    .user-area { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; }
+
+    /* Quarter Bar */
+    .quarter-bar {
+      width: 100%;
+      padding: 7px 10px;
+      background: var(--blue-50);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .q-tabs { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .q-btn {
+      padding: 5px 11px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--white);
+      color: var(--black);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .q-btn:hover { background: var(--blue-100); }
+    .q-btn.active { background: var(--blue-200); border-color: var(--blue-400); }
+
+    /* Section Blocks */
+    .section-block { width: 100%; background: var(--white); border-bottom: 1px solid var(--border); }
+    .section-head {
+      padding: 8px 10px;
+      background: var(--blue-100);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-title { font-size: 13.5px; font-weight: 700; color: var(--black); }
+    .section-body { padding: 10px; }
+
+    .info-grid {
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--white);
+    }
+    .info-lbl { font-size: 11.5px; color: var(--gray-600); }
+    .info-val { font-size: 13.5px; font-weight: 700; color: var(--black); }
+    .duty-bar {
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--white);
+    }
+
+    /* Evaluation Table */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table.kpi-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--white);
+      min-width: 980px;
+    }
+    table.kpi-tbl th, table.kpi-tbl td {
+      border: 1px solid var(--border-soft);
+      padding: 6px 7px;
+      vertical-align: top;
+    }
+    table.kpi-tbl thead th {
+      background: var(--blue-200);
+      border-color: var(--border);
+      color: var(--black);
+      font-weight: 700;
+      text-align: center;
+      vertical-align: middle;
+    }
+    tr.row-l1 td { background: var(--blue-200); font-weight: 700; border-color: var(--border); }
+    tr.row-l2 td { background: var(--blue-100); font-weight: 700; border-color: var(--border); }
+    tr.row-l3 td { background: var(--blue-50); font-weight: 700; }
+    tr.row-total td { background: var(--blue-200); font-weight: 700; border-color: var(--blue-400); vertical-align: middle; }
+    tr.row-item:hover td { background: var(--blue-50); }
+    tr.row-muted td { opacity: 0.55; }
+
+    .td-center { text-align: center; vertical-align: middle !important; }
+    .score-inp {
+      width: 68px;
+      padding: 4px 5px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      text-align: center;
+      font-weight: 700;
+      background: var(--white);
+      color: var(--black);
+    }
+    .score-inp:focus { border-color: var(--blue-400); background: var(--blue-50); outline: none; }
+    .score-inp:disabled { background: var(--blue-50); border-color: var(--border-soft); color: var(--gray-600); }
+
+    /* Evidence Cell */
+    .ev-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 5px; }
+    .ev-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 3px 5px;
+      border: 1px solid var(--border-soft);
+      border-radius: 3px;
+      background: var(--blue-50);
+      font-size: 11.5px;
+    }
+    .ev-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 135px;
+      font-weight: 600;
+    }
+    .ev-actions { display: flex; gap: 3px; flex-shrink: 0; }
+    .ev-btn-row { display: flex; gap: 4px; flex-wrap: wrap; }
+
+    /* Bottom 3 Uniform Comment Boxes */
+    .notes-grid {
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      background: var(--white);
+    }
+    .note-card {
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--white);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .note-card-head {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--black);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .note-card textarea {
+      width: 100%;
+      min-height: 64px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      resize: vertical;
+      background: var(--white);
+      color: var(--black);
+    }
+    .note-card textarea:disabled { background: var(--blue-50); color: var(--gray-600); }
+    .note-card .btn-action {
+      width: 100%;
+      padding: 7px 10px;
+      background: var(--blue-200);
+      border: 1px solid var(--blue-400);
+      border-radius: 3px;
+      color: var(--black);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .note-card .btn-action:hover:not(:disabled) { background: var(--blue-300); }
+    .note-card .btn-action:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Simple Tables (List, Summary, Admin Accounts) */
+    table.simple-tbl { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--white); min-width: 780px; }
+    table.simple-tbl th, table.simple-tbl td { border: 1px solid var(--border-soft); padding: 6px 8px; text-align: left; vertical-align: middle; }
+    table.simple-tbl th { background: var(--blue-100); border-color: var(--border); font-weight: 700; color: var(--black); }
+    table.simple-tbl tr:hover td { background: var(--blue-50); }
+
+    /* Admin specific elements */
+    .pass-inline { display: flex; align-items: center; gap: 4px; }
+    .pass-input {
+      width: 135px;
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .card-flat { border: 1px solid var(--border); border-radius: 3px; padding: 12px; background: var(--white); }
+    .code-area {
+      width: 100%;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      background: var(--blue-50);
+      border: 1px solid var(--border);
+      padding: 8px;
+      line-height: 1.45;
+      color: var(--black);
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(17, 17, 17, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal {
+      background: var(--white);
+      border: 1px solid var(--black);
+      border-radius: 3px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-lg { max-width: 860px; }
+    .modal-h {
+      padding: 9px 12px;
+      background: var(--blue-100);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+    .modal-b { padding: 12px; overflow-y: auto; }
+    .modal-f {
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    /* Official Print Area (A4) */
+    #print-area { display: none; }
+    @media print {
+      body > *:not(#print-area) { display: none !important; }
+      #print-area {
+        display: block !important;
+        font-family: "Times New Roman", Times, serif;
+        font-size: 12pt;
+        line-height: 1.35;
+        color: #000000;
+        background: #ffffff;
+      }
+      #print-area table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 10.5pt; }
+      #print-area th, #print-area td { border: 1px solid #000000; padding: 4px 5px; vertical-align: top; }
+      #print-area table.no-border, #print-area table.no-border td { border: none !important; }
+      @page { size: A4 portrait; margin: 12mm; }
+    }
+
+    @media (max-width: 960px) {
+      .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .notes-grid { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast-box"></div>
+
+  <!-- =====================================================================
+       MÀN HÌNH ĐĂNG NHẬP (CHUYỂN ĐỔI ĐÁNH GIÁ <-> QUẢN TRỊ)
+       ===================================================================== -->
+  <div id="login-screen">
+    <div class="login-box">
+      <div class="login-head">
+        <div style="font-size:11.5px; font-weight:700; color:var(--gray-600);">SỞ GD&amp;ĐT TỈNH ĐỒNG THÁP • TRƯỜNG THPT HỒNG NGỰ 3</div>
+        <h1 id="login-main-title" style="font-size:16px; font-weight:700; margin-top:4px;">ĐÁNH GIÁ CÔNG CHỨC VIÊN CHỨC &amp; CHẤM ĐIỂM VIÊN CHỨC</h1>
+        <div style="font-size:12px; color:var(--gray-600); margin-top:2px;">Năm học 2026 – 2027</div>
+      </div>
+
+      <!-- Chuyển đổi giữa 2 cổng ngay tại màn hình đăng nhập -->
+      <div class="portal-switch">
+        <button type="button" class="portal-btn active" id="pbtn-eval" onclick="setLoginPortal('eval')">Trang Đánh giá</button>
+        <button type="button" class="portal-btn" id="pbtn-admin" onclick="setLoginPortal('admin')">Trang Quản trị</button>
+      </div>
+
+      <!-- Form 1: Đăng nhập Trang Đánh giá -->
+      <form id="form-eval-login" onsubmit="handleLogin(event)">
+        <div class="role-tabs">
+          <button type="button" class="role-tab active" id="rtab-teacher" onclick="selectLoginRole('teacher')">Giáo viên</button>
+          <button type="button" class="role-tab" id="rtab-head" onclick="selectLoginRole('head')">Tổ trưởng</button>
+          <button type="button" class="role-tab" id="rtab-principal" onclick="selectLoginRole('principal')">Hiệu trưởng</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inp-user">Tên đăng nhập</label>
+          <input id="inp-user" type="text" class="form-control" required placeholder="Nhập tên đăng nhập..." autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inp-pass">Mật khẩu</label>
+          <input id="inp-pass" type="password" class="form-control" required placeholder="Nhập mật khẩu..." autocomplete="current-password" />
+        </div>
+        <div id="login-err" class="login-err hidden"></div>
+        <button type="submit" id="btn-login-submit" class="btn btn-primary" style="width:100%; padding:8px;">Đăng nhập Đánh giá</button>
+      </form>
+
+      <!-- Form 2: Đăng nhập Trang Quản trị -->
+      <form id="form-admin-login" class="hidden" onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="adm-user">Tài khoản Hiệu trưởng / Quản trị</label>
+          <input id="adm-user" type="text" class="form-control" required placeholder="Nhập tên đăng nhập..." autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adm-pass">Mật khẩu</label>
+          <input id="adm-pass" type="password" class="form-control" required placeholder="Nhập mật khẩu..." autocomplete="current-password" />
+        </div>
+        <div id="adm-err" class="login-err hidden"></div>
+        <button type="submit" id="btn-adm-login" class="btn btn-primary" style="width:100%; padding:8px;">Đăng nhập Quản trị</button>
+      </form>
+
+      <!-- Nút quay lại nếu đang có phiên làm việc ở trang còn lại -->
+      <div id="login-back-bar" class="hidden" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border-soft); text-align:center;">
+        <button type="button" id="btn-login-back" class="btn btn-sm" style="width:100%;" onclick="returnToActiveWorkspace()">Quay lại phiên làm việc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TRANG 1: HỆ THỐNG ĐÁNH GIÁ VIÊN CHỨC (4 QUÝ & PHỤ LỤC II)
+       ===================================================================== -->
+  <div id="app-screen" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">THPT Hồng Ngự 3 | Đánh giá Viên chức</div>
+        <nav class="nav-tabs">
+          <button type="button" class="nav-btn active" id="tab-eval" onclick="switchMainTab('eval')">Phiếu chấm 4 Quý</button>
+          <button type="button" class="nav-btn" id="tab-summary" onclick="switchMainTab('summary')">Tổng hợp 4 Quý &amp; Phụ lục II</button>
+          <button type="button" class="nav-btn hidden" id="tab-list" onclick="switchMainTab('list')">Danh sách giáo viên</button>
+        </nav>
+        <div class="user-area">
+          <span id="hdr-user-text" style="font-weight:700;"></span>
+          <button type="button" id="btn-refresh-online" class="btn btn-light btn-sm hidden" onclick="loadFromDriveQuiet(true)">Làm mới</button>
+          <button type="button" id="btn-switch-to-admin" class="btn btn-primary btn-sm" onclick="switchToAdminPortal()">Trang Quản trị</button>
+          <button type="button" class="btn btn-sm" onclick="logoutEval()">Đăng xuất</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: PHIẾU CHẤM 4 QUÝ -->
+    <main id="view-eval">
+      <div class="quarter-bar">
+        <div class="q-tabs">
+          <button type="button" class="q-btn active" id="qbtn-Q1" onclick="selectQuarter('Q1')">Đợt 1 (Quý I)</button>
+          <button type="button" class="q-btn" id="qbtn-Q2" onclick="selectQuarter('Q2')">Đợt 2 (Quý II)</button>
+          <button type="button" class="q-btn" id="qbtn-Q3" onclick="selectQuarter('Q3')">Đợt 3 (Quý III)</button>
+          <button type="button" class="q-btn" id="qbtn-Q4" onclick="selectQuarter('Q4')">Đợt 4 (Quý IV)</button>
+          <button type="button" class="q-btn" onclick="switchMainTab('summary')">Tổng hợp 4 Quý (Cả năm)</button>
+        </div>
+        <span id="drive-mode-badge" class="tag">Lưu cục bộ (IndexedDB)</span>
+      </div>
+
+      <section class="section-block">
+        <div class="section-head">
+          <div class="section-title" id="eval-title">PHIẾU TỰ ĐÁNH GIÁ, CHẤM ĐIỂM VIÊN CHỨC — ĐỢT 1 (QUÝ I)</div>
+          <span id="eval-status-tag" class="tag tag-strong">Đang tự chấm</span>
+        </div>
+
+        <div class="info-grid">
+          <div>
+            <div class="info-lbl">Họ và tên viên chức</div>
+            <div class="info-val" id="info-name">—</div>
+          </div>
+          <div>
+            <div class="info-lbl">Mã chức danh</div>
+            <div class="info-val" id="info-code">—</div>
+          </div>
+          <div>
+            <div class="info-lbl">Tổ chuyên môn</div>
+            <div class="info-val" id="info-dept">—</div>
+          </div>
+          <div>
+            <div class="info-lbl">Năm học / Đợt</div>
+            <div class="info-val" id="info-period">2026 – 2027 • Đợt 1 (Quý I)</div>
+          </div>
+        </div>
+
+        <div class="duty-bar">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1; min-width:260px;">
+            <label for="sel-duty" style="font-weight:700; white-space:nowrap;">Nhiệm vụ đảm nhận:</label>
+            <select id="sel-duty" class="form-control" style="max-width:480px;" onchange="changeDutyMode(this.value)"></select>
+          </div>
+          <label style="display:flex; align-items:center; gap:6px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="chk-relevant" checked onchange="renderEvalTable()" />
+            Chỉ hiện các mục liên quan đến nhiệm vụ
+          </label>
+        </div>
+      </section>
+
+      <!-- Bảng tiêu chí chấm điểm -->
+      <div class="table-wrap">
+        <table class="kpi-tbl">
+          <thead>
+            <tr>
+              <th style="width:52px;">STT</th>
+              <th>LĨNH VỰC VÀ TIÊU CHÍ ĐÁNH GIÁ</th>
+              <th style="width:72px;">Điểm tối đa</th>
+              <th style="width:94px;">Cá nhân tự chấm</th>
+              <th style="width:94px;">Tổ đánh giá</th>
+              <th style="width:94px;">Hội đồng đánh giá</th>
+              <th style="width:235px;">Minh chứng</th>
+            </tr>
+          </thead>
+          <tbody id="kpi-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- 3 ô nhận xét đồng nhất màu xanh dương nhạt -->
+      <div class="notes-grid">
+        <div class="note-card">
+          <div>
+            <div class="note-card-head">1. Nhận xét của Viên chức (Đợt hiện tại)</div>
+            <div class="form-group" style="margin-top:8px;">
+              <label class="form-label" for="note-self-str">Ưu điểm</label>
+              <textarea id="note-self-str" oninput="updateNote('selfStrengths', this.value)"></textarea>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="note-self-weak">Hạn chế</label>
+              <textarea id="note-self-weak" oninput="updateNote('selfWeaknesses', this.value)"></textarea>
+            </div>
+          </div>
+          <button type="button" id="btn-submit-self" class="btn-action" onclick="submitQuarterStage('submitted')">Lưu &amp; Nộp phiếu cho Tổ trưởng</button>
+        </div>
+
+        <div class="note-card">
+          <div>
+            <div class="note-card-head">2. Đề xuất của Tổ chuyên môn</div>
+            <div class="form-group" style="margin-top:8px; margin-bottom:0;">
+              <label class="form-label" for="note-head-prop">Tổ đề xuất xếp loại &amp; ý kiến</label>
+              <textarea id="note-head-prop" style="min-height:152px;" placeholder="Tổ đề xuất: Hoàn thành xuất sắc nhiệm vụ." oninput="updateNote('headProposal', this.value)"></textarea>
+            </div>
+          </div>
+          <button type="button" id="btn-submit-head" class="btn-action" onclick="submitQuarterStage('head_approved')">Duyệt điểm Tổ &amp; Chuyển Hội đồng</button>
+        </div>
+
+        <div class="note-card">
+          <div>
+            <div class="note-card-head">3. Ý kiến Hội đồng / Hiệu trưởng</div>
+            <div class="form-group" style="margin-top:8px;">
+              <label class="form-label" for="note-council-cmt">Ý kiến nhận xét (Hiệu trưởng / Cấp ủy)</label>
+              <textarea id="note-council-cmt" oninput="updateNote('councilComment', this.value)"></textarea>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="note-council-act">Đề xuất phương án xử lý</label>
+              <textarea id="note-council-act" oninput="updateNote('councilAction', this.value)"></textarea>
+            </div>
+          </div>
+          <button type="button" id="btn-submit-council" class="btn-action" onclick="submitQuarterStage('approved')">Phê duyệt chính thức</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 2: TỔNG HỢP 4 QUÝ & PHỤ LỤC II -->
+    <section id="view-summary" class="hidden">
+      <div class="section-block">
+        <div class="section-head">
+          <div class="section-title" id="sum-title">TỔNG HỢP KẾT QUẢ 4 QUÝ &amp; PHIẾU XẾP LOẠI (PHỤ LỤC II)</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="printDoc('p1')">In Phụ lục I (Đợt hiện tại)</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="printDoc('p2')">In Phụ lục II (A4)</button>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="table-wrap" style="margin-bottom:12px;">
+            <table class="simple-tbl">
+              <thead>
+                <tr>
+                  <th>Đợt đánh giá</th>
+                  <th style="text-align:center;">Cá nhân tự chấm</th>
+                  <th style="text-align:center;">Tổ đánh giá</th>
+                  <th style="text-align:center;">Hội đồng / Hiệu trưởng</th>
+                  <th style="text-align:center;">Điểm ghi nhận</th>
+                  <th>Xếp loại đợt</th>
+                  <th>Trạng thái</th>
+                  <th style="text-align:center;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="summary-q-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="card-flat">
+            <div style="font-weight:700; margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--border-soft);">
+              THÔNG TIN TỔNG HỢP CẢ NĂM (PHỤ LỤC II — NĂM HỌC 2026 – 2027)
+            </div>
+            <div class="info-grid" style="padding:0; border-bottom:none; margin-bottom:10px;">
+              <div>
+                <div class="info-lbl">Tổng điểm 4 quý (tối đa 400)</div>
+                <div class="info-val" id="sum-total-4q">0</div>
+              </div>
+              <div>
+                <div class="info-lbl">Điểm bình quân 4 quý</div>
+                <div class="info-val" id="sum-avg-4q">0</div>
+              </div>
+              <div>
+                <label class="form-label" for="inp-bonus" style="margin-bottom:2px;">Điểm thưởng cả năm</label>
+                <input id="inp-bonus" type="number" step="0.5" min="0" max="20" class="form-control" style="max-width:110px; padding:4px 6px;" oninput="updateYearly('bonus', this.value)" />
+              </div>
+              <div>
+                <div class="info-lbl">Tổng điểm xếp loại năm</div>
+                <div class="info-val" id="sum-final-year">0 — Chưa xếp loại</div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="yr-str">Ưu điểm nổi bật trong năm</label>
+                <textarea id="yr-str" class="form-control" rows="3" oninput="updateYearly('strengths', this.value)"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="yr-weak">Hạn chế cần khắc phục</label>
+                <textarea id="yr-weak" class="form-control" rows="3" oninput="updateYearly('weaknesses', this.value)"></textarea>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="yr-cmt">Ý kiến nhận xét của Cấp có thẩm quyền (Hiệu trưởng / Cấp ủy)</label>
+                <textarea id="yr-cmt" class="form-control" rows="3" oninput="updateYearly('councilComment', this.value)"></textarea>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="yr-act">Đề xuất phương án xử lý (Khen thưởng, đào tạo, chi trả...)</label>
+                <textarea id="yr-act" class="form-control" rows="3" oninput="updateYearly('councilAction', this.value)"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DANH SÁCH GIÁO VIÊN (TỔ TRƯỞNG & HIỆU TRƯỞNG) -->
+    <section id="view-list" class="hidden">
+      <div class="section-block">
+        <div class="section-head">
+          <div class="section-title">DANH SÁCH VIÊN CHỨC GIÁO VIÊN</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input id="list-search" type="text" class="form-control" style="width:190px; padding:4px 8px;" placeholder="Tìm họ tên giáo viên..." oninput="renderList()" />
+            <select id="list-dept" class="form-control" style="width:150px; padding:4px 8px;" onchange="renderList()">
+              <option value="ALL">Tất cả các tổ</option>
+            </select>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="table-wrap">
+            <table class="simple-tbl">
+              <thead>
+                <tr>
+                  <th style="width:42px; text-align:center;">STT</th>
+                  <th>Họ và tên</th>
+                  <th>Tổ chuyên môn</th>
+                  <th>Nhiệm vụ đảm nhận</th>
+                  <th style="text-align:center;">Quý I</th>
+                  <th style="text-align:center;">Quý II</th>
+                  <th style="text-align:center;">Quý III</th>
+                  <th style="text-align:center;">Quý IV</th>
+                  <th style="text-align:center;">TB năm</th>
+                  <th>Xếp loại năm</th>
+                  <th style="text-align:center;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="list-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       TRANG 2: QUẢN TRỊ HỆ THỐNG (TÀI KHOẢN & GOOGLE DRIVE)
+       ===================================================================== -->
+  <div id="admin-app" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">THPT Hồng Ngự 3 | Quản trị Tài khoản &amp; Google Drive</div>
+        <nav class="nav-tabs">
+          <button type="button" class="nav-btn active" id="atab-accounts" onclick="switchAdminTab('accounts')">Quản lý Tài khoản &amp; Mật khẩu</button>
+          <button type="button" class="nav-btn" id="atab-drive" onclick="switchAdminTab('drive')">Kết nối Google Drive &amp; Sao lưu</button>
+        </nav>
+        <div class="user-area">
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchToEvalPortal()">Chuyển sang Trang Đánh giá</button>
+          <button type="button" class="btn btn-sm" onclick="adminLogout()">Đăng xuất</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ADMIN TAB 1: QUẢN LÝ TÀI KHOẢN & MẬT KHẨU -->
+    <section id="aview-accounts" class="section-block">
+      <div class="section-head">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="section-title">DANH SÁCH TÀI KHOẢN &amp; MẬT KHẨU</div>
+          <span id="acc-count-tag" class="tag">0 tài khoản</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <input id="acc-search" type="text" class="form-control" style="width:180px; padding:4px 8px;" placeholder="Tìm tên hoặc tài khoản..." oninput="renderAccountsTable()" />
+          <select id="acc-role-filter" class="form-control" style="width:140px; padding:4px 8px;" onchange="renderAccountsTable()">
+            <option value="ALL">Tất cả vai trò</option>
+            <option value="teacher">Giáo viên</option>
+            <option value="head">Tổ trưởng</option>
+            <option value="principal">Hiệu trưởng</option>
+          </select>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAccountModal()">+ Thêm tài khoản</button>
+          <button type="button" class="btn btn-sm" onclick="syncAccountsToDrive()">Đẩy tài khoản lên Drive</button>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="table-wrap">
+          <table class="simple-tbl" style="min-width:840px;">
+            <thead>
+              <tr>
+                <th style="width:42px; text-align:center;">STT</th>
+                <th>Tên đăng nhập</th>
+                <th>Họ và tên</th>
+                <th>Vai trò</th>
+                <th>Tổ / Đơn vị</th>
+                <th>Mã chức danh</th>
+                <th style="width:270px;">Mật khẩu đăng nhập</th>
+                <th style="width:130px; text-align:center;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="accounts-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN TAB 2: KẾT NỐI GOOGLE DRIVE & SAO LƯU -->
+    <section id="aview-drive" class="section-block hidden">
+      <div class="section-head">
+        <div class="section-title">KẾT NỐI GOOGLE DRIVE &amp; SAO LƯU</div>
+        <span id="drive-cfg-badge" class="tag tag-strong">Đang dùng: Lưu cục bộ (IndexedDB)</span>
+      </div>
+      <div class="section-body">
+        <div class="card-flat" style="margin-bottom:10px;">
+          <div style="font-weight:700; margin-bottom:8px;">Google Apps Script Web App</div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div>
+              <label class="form-label" for="cfg-gas-url">URL Web App Google Apps Script</label>
+              <input id="cfg-gas-url" type="url" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <div>
+              <label class="form-label" for="cfg-gas-folder">Tên thư mục gốc trên Google Drive</label>
+              <input id="cfg-gas-folder" type="text" class="form-control" value="KPI_THPT_HongNgu3_2026_2027" />
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveDriveConfig('gas')">Lưu &amp; Kích hoạt Drive</button>
+            <button type="button" id="btn-test-gas" class="btn btn-sm" onclick="testGasConnection()">Kiểm tra kết nối</button>
+            <button type="button" class="btn btn-sm" onclick="syncAllToDrive()">Đồng bộ lên Drive</button>
+            <button type="button" class="btn btn-sm" onclick="loadAllFromDrive()">Tải dữ liệu từ Drive</button>
+            <button type="button" class="btn btn-sm" onclick="copyGasCode()">Sao chép Code.gs</button>
+            <button type="button" class="btn btn-sm" onclick="saveDriveConfig('local')">Chuyển về lưu cục bộ</button>
+          </div>
+        </div>
+
+        <div class="card-flat" style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+            <div style="font-weight:700;">Mã Code.gs</div>
+            <button type="button" class="btn btn-sm" onclick="copyGasCode()">Sao chép toàn bộ</button>
+          </div>
+          <textarea id="gas-code-view" class="code-area" rows="12" readonly spellcheck="false"></textarea>
+        </div>
+
+        <div class="card-flat" style="background:var(--blue-50);">
+          <div style="font-weight:700; margin-bottom:8px;">Chia sẻ Online &amp; Sao lưu dữ liệu</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="copyShareLink()">Sao chép Link Giáo viên (Online)</button>
+            <button type="button" class="btn btn-sm" onclick="exportFullConfigJSON()">Xuất sao lưu (.json)</button>
+            <button type="button" class="btn btn-sm" onclick="document.getElementById('inp-adm-import').click()">Nhập sao lưu (.json)</button>
+            <input id="inp-adm-import" type="file" accept=".json" class="hidden" onchange="importFullConfigJSON(event)" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       CÁC HỘP THOẠI (MODALS)
+       ===================================================================== -->
+  <!-- MODAL: TẢI TỆP MINH CHỨNG -->
+  <div id="modal-upload" class="modal-bg hidden">
+    <div class="modal">
+      <div class="modal-h">
+        <span>Tải tệp minh chứng</span>
+        <button type="button" class="btn btn-xs" onclick="closeModal('modal-upload')">Đóng</button>
+      </div>
+      <div class="modal-b">
+        <div id="up-criterion-label" style="font-weight:700; margin-bottom:8px;"></div>
+        <div class="form-group">
+          <label class="form-label" for="inp-ev-files">Chọn hình ảnh, video, PDF, Word, Excel...</label>
+          <input id="inp-ev-files" type="file" multiple class="form-control" />
+        </div>
+        <div id="up-progress" style="font-size:12px; font-weight:600;"></div>
+      </div>
+      <div class="modal-f">
+        <button type="button" class="btn btn-sm" onclick="closeModal('modal-upload')">Hủy</button>
+        <button type="button" id="btn-do-upload" class="btn btn-primary btn-sm" onclick="doUploadEvidenceFile()">Tải lên</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM LIÊN KẾT MINH CHỨNG -->
+  <div id="modal-link" class="modal-bg hidden">
+    <div class="modal">
+      <div class="modal-h">
+        <span>Thêm liên kết minh chứng</span>
+        <button type="button" class="btn btn-xs" onclick="closeModal('modal-link')">Đóng</button>
+      </div>
+      <div class="modal-b">
+        <div id="lk-criterion-label" style="font-weight:700; margin-bottom:8px;"></div>
+        <div class="form-group">
+          <label class="form-label" for="inp-lk-name">Tên minh chứng</label>
+          <input id="inp-lk-name" type="text" class="form-control" placeholder="vd: Video tiết dạy STEM lớp 11A1" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="inp-lk-url">Đường dẫn (Google Drive, YouTube, vnEdu...)</label>
+          <input id="inp-lk-url" type="url" class="form-control" placeholder="https://..." />
+        </div>
+      </div>
+      <div class="modal-f">
+        <button type="button" class="btn btn-sm" onclick="closeModal('modal-link')">Hủy</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="doAddEvidenceLink()">Lưu liên kết</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: XEM TRƯỚC MINH CHỨNG -->
+  <div id="modal-viewer" class="modal-bg hidden">
+    <div class="modal modal-lg">
+      <div class="modal-h">
+        <span id="viewer-title">Xem minh chứng</span>
+        <button type="button" class="btn btn-xs" onclick="closeViewer()">Đóng</button>
+      </div>
+      <div class="modal-b" id="viewer-body" style="text-align:center;"></div>
+      <div class="modal-f" id="viewer-foot"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM / SỬA TÀI KHOẢN -->
+  <div id="modal-acc" class="modal-bg hidden">
+    <div class="modal">
+      <div class="modal-h">
+        <span id="m-acc-title">Thêm tài khoản mới</span>
+        <button type="button" class="btn btn-xs" onclick="closeModal('modal-acc')">Đóng</button>
+      </div>
+      <div class="modal-b">
+        <input type="hidden" id="m-acc-index" value="-1" />
+        <div class="form-group">
+          <label class="form-label" for="m-acc-user">Tên đăng nhập</label>
+          <input id="m-acc-user" type="text" class="form-control" placeholder="vd: gv_nam" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="m-acc-pass">Mật khẩu</label>
+          <input id="m-acc-pass" type="text" class="form-control" placeholder="Nhập mật khẩu..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="m-acc-name">Họ và tên</label>
+          <input id="m-acc-name" type="text" class="form-control" placeholder="vd: Nguyễn Văn Nam" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="m-acc-role">Vai trò</label>
+            <select id="m-acc-role" class="form-control">
+              <option value="teacher">Giáo viên</option>
+              <option value="head">Tổ trưởng</option>
+              <option value="principal">Hiệu trưởng</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="m-acc-dept">Tổ / Đơn vị</label>
+            <select id="m-acc-dept" class="form-control">
+              <option value="Tin học">Tin học</option>
+              <option value="Toán">Toán</option>
+              <option value="Ngữ văn">Ngữ văn</option>
+              <option value="Vật lý">Vật lý</option>
+              <option value="Hóa học">Hóa học</option>
+              <option value="Tiếng Anh">Tiếng Anh</option>
+              <option value="Văn phòng">Văn phòng</option>
+              <option value="Ban Giám hiệu">Ban Giám hiệu</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="m-acc-code">Mã chức danh</label>
+          <input id="m-acc-code" type="text" class="form-control" value="V.07.05.15" />
+        </div>
+      </div>
+      <div class="modal-f">
+        <button type="button" class="btn btn-sm" onclick="closeModal('modal-acc')">Hủy</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveAccountModal()">Lưu tài khoản</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: XÁC NHẬN XÓA TÀI KHOẢN -->
+  <div id="modal-del" class="modal-bg hidden">
+    <div class="modal">
+      <div class="modal-h">
+        <span>Xác nhận xóa tài khoản</span>
+        <button type="button" class="btn btn-xs" onclick="closeModal('modal-del')">Đóng</button>
+      </div>
+      <div class="modal-b">
+        <p id="del-msg" style="margin-bottom:0;"></p>
+      </div>
+      <div class="modal-f">
+        <button type="button" class="btn btn-sm" onclick="closeModal('modal-del')">Hủy</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="confirmDeleteAccount()">Xác nhận xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KHUNG IN CHUẨN KHỔ A4 (PHỤ LỤC I & II) -->
+  <div id="print-area"></div>
+
+  <script>
+    /* =====================================================================
+       0. CẤU HÌNH KHI ĐƯA LÊN INTERNET (DÁN LINK /exec VÀO ĐÂY NẾU MUỐN CỐ ĐỊNH)
+       ===================================================================== */
+    const DEFAULT_GAS_URL = '';
+    const DEFAULT_ROOT_FOLDER = 'KPI_THPT_HongNgu3_2026_2027';
+
+    /* =====================================================================
+       1. KHÓA LƯU TRỮ & DANH SÁCH TÀI KHOẢN MẶC ĐỊNH
+       ===================================================================== */
+    const STORE_KEY = 'kpi_hn3_4q_records_v3';
+    const DRIVE_KEY = 'kpi_hn3_4q_drive_v3';
+    const ACCOUNTS_KEY = 'kpi_hn3_4q_accounts_v3';
+    const SESSION_KEY = 'kpi_hn3_4q_session_v3';
+    const ADMIN_SESSION_KEY = 'kpi_hn3_admin_session_v3';
+    const syncChannel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('kpi_hn3_sync') : null;
+
+    const DEFAULT_ACCOUNTS = [
+      { username: 'gv_xuan', pass: '123456', role: 'teacher', name: 'Nguyễn Thanh Xuân', dept: 'Tin học', code: 'V.07.05.14', recordId: 'gv_xuan' },
+      { username: 'gv_minh', pass: '123456', role: 'teacher', name: 'Trần Văn Minh', dept: 'Tin học', code: 'V.07.05.15', recordId: 'gv_minh' },
+      { username: 'gv_lan', pass: '123456', role: 'teacher', name: 'Lê Thị Lan', dept: 'Toán', code: 'V.07.05.15', recordId: 'gv_lan' },
+      { username: 'tt_tinhoc', pass: '123456', role: 'head', name: 'Nguyễn Thanh Xuân', dept: 'Tin học', code: 'V.07.05.14', ownRecordId: 'gv_xuan' },
+      { username: 'hieutruong', pass: '123456', role: 'principal', name: 'Nguyễn Sơn Tùng', dept: 'Ban Giám hiệu', code: 'HT-HN3' }
+    ];
+
+    /* Mã Google Apps Script (hỗ trợ đa người dùng trên Internet có LockService) */
+    const GAS_CODE_SOURCE = [
+      'var DEFAULT_ACCOUNTS = [',
+      '  { username: "gv_xuan", pass: "123456", role: "teacher", name: "Nguyễn Thanh Xuân", dept: "Tin học", code: "V.07.05.14", recordId: "gv_xuan" },',
+      '  { username: "gv_minh", pass: "123456", role: "teacher", name: "Trần Văn Minh", dept: "Tin học", code: "V.07.05.15", recordId: "gv_minh" },',
+      '  { username: "gv_lan", pass: "123456", role: "teacher", name: "Lê Thị Lan", dept: "Toán", code: "V.07.05.15", recordId: "gv_lan" },',
+      '  { username: "tt_tinhoc", pass: "123456", role: "head", name: "Nguyễn Thanh Xuân", dept: "Tin học", code: "V.07.05.14", ownRecordId: "gv_xuan" },',
+      '  { username: "hieutruong", pass: "123456", role: "principal", name: "Nguyễn Sơn Tùng", dept: "Ban Giám hiệu", code: "HT-HN3" }',
+      '];',
+      'function jsonOut(obj) {',
+      '  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);',
+      '}',
+      'function getOrCreateFolder(parent, name) {',
+      '  var it = parent.getFoldersByName(name);',
+      '  return it.hasNext() ? it.next() : parent.createFolder(name);',
+      '}',
+      'function saveJsonFile(folder, fileName, data) {',
+      '  var files = folder.getFilesByName(fileName);',
+      '  var content = JSON.stringify(data);',
+      '  if (files.hasNext()) { files.next().setContent(content); }',
+      '  else { folder.createFile(fileName, content, MimeType.PLAIN_TEXT); }',
+      '}',
+      'function readJsonObj(folder, fileName, fallback) {',
+      '  var files = folder.getFilesByName(fileName);',
+      '  if (!files.hasNext()) return fallback;',
+      '  try { return JSON.parse(files.next().getBlob().getDataAsString()); }',
+      '  catch (e) { return fallback; }',
+      '}',
+      'function getAccountsList(root) {',
+      '  var list = readJsonObj(root, "kpi_accounts.json", null);',
+      '  if (Array.isArray(list) && list.length) return list;',
+      '  saveJsonFile(root, "kpi_accounts.json", DEFAULT_ACCOUNTS);',
+      '  return DEFAULT_ACCOUNTS;',
+      '}',
+      'function isValidAdmin(accounts, u, p) {',
+      '  if (u === "admin" && p === "admin123") return true;',
+      '  for (var i = 0; i < accounts.length; i++) {',
+      '    if (accounts[i].role === "principal" && accounts[i].username === u && accounts[i].pass === p) return true;',
+      '  }',
+      '  return false;',
+      '}',
+      'function mergeEvidenceByRole(existingArr, incomingArr, editRole) {',
+      '  var prev = Array.isArray(existingArr) ? existingArr : [];',
+      '  var next = Array.isArray(incomingArr) ? incomingArr : [];',
+      '  if (editRole === "principal") return next;',
+      '  var kept = [];',
+      '  for (var i = 0; i < prev.length; i++) {',
+      '    var r = prev[i].uploadedRole || "teacher";',
+      '    if (r !== editRole) kept.push(prev[i]);',
+      '  }',
+      '  for (var j = 0; j < next.length; j++) {',
+      '    var r2 = next[j].uploadedRole || "teacher";',
+      '    if (r2 === editRole) kept.push(next[j]);',
+      '  }',
+      '  return kept;',
+      '}',
+      'function doGet(e) {',
+      '  try {',
+      '    var action = (e && e.parameter && e.parameter.action) || "ping";',
+      '    var rootName = (e && e.parameter && e.parameter.rootFolder) || "KPI_THPT_HongNgu3_2026_2027";',
+      '    var root = getOrCreateFolder(DriveApp, rootName);',
+      '    if (action === "loadData") {',
+      '      var data = readJsonObj(root, "kpi_database_4quy.json", null);',
+      '      return jsonOut(data || { status: "empty" });',
+      '    }',
+      '    return jsonOut({ status: "ok", folder: root.getName(), version: "internet-v4" });',
+      '  } catch (err) {',
+      '    return jsonOut({ status: "error", message: String(err) });',
+      '  }',
+      '}',
+      'function doPost(e) {',
+      '  var lock = LockService.getScriptLock();',
+      '  try {',
+      '    var d = JSON.parse(e.postData.contents);',
+      '    var root = getOrCreateFolder(DriveApp, d.rootFolder || "KPI_THPT_HongNgu3_2026_2027");',
+      '    if (d.action === "login") {',
+      '      var accs = getAccountsList(root);',
+      '      var wrongRole = false;',
+      '      for (var i = 0; i < accs.length; i++) {',
+      '        var a = accs[i];',
+      '        if (a.username === d.username && a.pass === d.password) {',
+      '          if (a.role === d.role) {',
+      '            return jsonOut({',
+      '              status: "ok",',
+      '              user: { username: a.username, role: a.role, name: a.name, dept: a.dept, code: a.code, recordId: a.recordId || "", ownRecordId: a.ownRecordId || "" }',
+      '            });',
+      '          }',
+      '          wrongRole = true;',
+      '        }',
+      '      }',
+      '      return jsonOut({ status: wrongRole ? "wrong_role" : "invalid" });',
+      '    }',
+      '    if (d.action === "adminLogin") {',
+      '      var list = getAccountsList(root);',
+      '      if (!isValidAdmin(list, d.username, d.password)) return jsonOut({ status: "unauthorized" });',
+      '      return jsonOut({ status: "ok", accounts: list });',
+      '    }',
+      '    if (d.action === "saveAccounts") {',
+      '      lock.waitLock(15000);',
+      '      var curList = getAccountsList(root);',
+      '      if (!isValidAdmin(curList, d.adminUser, d.adminPass)) return jsonOut({ status: "unauthorized" });',
+      '      saveJsonFile(root, "kpi_accounts.json", d.accounts);',
+      '      return jsonOut({ status: "ok" });',
+      '    }',
+      '    if (d.action === "saveRecord") {',
+      '      lock.waitLock(15000);',
+      '      var db = readJsonObj(root, "kpi_database_4quy.json", {});',
+      '      var rid = d.recordId;',
+      '      if (!rid) return jsonOut({ status: "error", message: "missing recordId" });',
+      '      if (!db[rid]) {',
+      '        db[rid] = d.fullRecord || { id: rid, name: "", dept: "", code: "", dutyMode: "teach_only", quarters: {}, yearly: {} };',
+      '      } else {',
+      '        var rec = db[rid];',
+      '        if (d.meta) {',
+      '          if (d.meta.name) rec.name = d.meta.name;',
+      '          if (d.meta.dept) rec.dept = d.meta.dept;',
+      '          if (d.meta.code) rec.code = d.meta.code;',
+      '          if (d.meta.dutyMode) rec.dutyMode = d.meta.dutyMode;',
+      '        }',
+      '        if (d.quarterId && d.quarterPatch) {',
+      '          if (!rec.quarters) rec.quarters = {};',
+      '          if (!rec.quarters[d.quarterId]) rec.quarters[d.quarterId] = { status: "draft", scores: { self: {}, head: {}, council: {} }, evidence: {}, notes: {} };',
+      '          var qObj = rec.quarters[d.quarterId];',
+      '          var col = d.editCol || "self";',
+      '          if (!qObj.scores) qObj.scores = { self: {}, head: {}, council: {} };',
+      '          if (d.quarterPatch.colScores) qObj.scores[col] = d.quarterPatch.colScores;',
+      '          if (d.quarterPatch.status) qObj.status = d.quarterPatch.status;',
+      '          if (d.quarterPatch.notes) {',
+      '            if (!qObj.notes) qObj.notes = {};',
+      '            var nk = Object.keys(d.quarterPatch.notes);',
+      '            for (var n = 0; n < nk.length; n++) qObj.notes[nk[n]] = d.quarterPatch.notes[nk[n]];',
+      '          }',
+      '          if (d.quarterPatch.evidence) {',
+      '            if (!qObj.evidence) qObj.evidence = {};',
+      '            var ek = Object.keys(d.quarterPatch.evidence);',
+      '            for (var k = 0; k < ek.length; k++) {',
+      '              qObj.evidence[ek[k]] = mergeEvidenceByRole(qObj.evidence[ek[k]], d.quarterPatch.evidence[ek[k]], d.editRole || "teacher");',
+      '            }',
+      '          }',
+      '        }',
+      '        if (d.yearly) {',
+      '          if (!rec.yearly) rec.yearly = {};',
+      '          var yk = Object.keys(d.yearly);',
+      '          for (var y = 0; y < yk.length; y++) rec.yearly[yk[y]] = d.yearly[yk[y]];',
+      '        }',
+      '      }',
+      '      saveJsonFile(root, "kpi_database_4quy.json", db);',
+      '      return jsonOut({ status: "ok", updatedAt: new Date().toISOString() });',
+      '    }',
+      '    if (d.action === "saveData") {',
+      '      lock.waitLock(15000);',
+      '      saveJsonFile(root, "kpi_database_4quy.json", d.records);',
+      '      return jsonOut({ status: "ok" });',
+      '    }',
+      '    if (d.action === "uploadFile") {',
+      '      var deptF = getOrCreateFolder(root, d.dept || "ToChuyenMon");',
+      '      var gvF = getOrCreateFolder(deptF, d.teacherName || "GiaoVien");',
+      '      var qF = getOrCreateFolder(gvF, d.quarter || "Q1");',
+      '      var blob = Utilities.newBlob(Utilities.base64Decode(d.base64), d.mimeType || "application/octet-stream", d.fileName);',
+      '      var file = qF.createFile(blob);',
+      '      try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (shareErr) {}',
+      '      return jsonOut({ status: "ok", fileId: file.getId(), webViewLink: file.getUrl() });',
+      '    }',
+      '    return jsonOut({ status: "unknown" });',
+      '  } catch (err) {',
+      '    return jsonOut({ status: "error", message: String(err) });',
+      '  } finally {',
+      '    try { lock.releaseLock(); } catch (e2) {}',
+      '  }',
+      '}'
+    ].join('\n');
+
+    const QUARTERS = [
+      { id: 'Q1', label: 'Đợt 1 (Quý I)' },
+      { id: 'Q2', label: 'Đợt 2 (Quý II)' },
+      { id: 'Q3', label: 'Đợt 3 (Quý III)' },
+      { id: 'Q4', label: 'Đợt 4 (Quý IV)' }
+    ];
+
+    const STATUS_LABELS = {
+      draft: 'Đang tự chấm',
+      submitted: 'Đã nộp Tổ trưởng',
+      head_approved: 'Tổ đã duyệt',
+      approved: 'Đã phê duyệt'
+    };
+
+    const ROLE_LABELS = {
+      teacher: 'Giáo viên',
+      head: 'Tổ trưởng',
+      principal: 'Hiệu trưởng'
+    };
+
+    const ROLE_SHORT = { teacher: 'GV', head: 'TT', principal: 'HT' };
+
+    /* 11 công thức trọng số Mục II theo biểu mẫu Trường THPT Hồng Ngự 3 */
+    const DUTY_MODES = [
+      { id: 'teach_only', label: '1. Giáo viên chỉ dạy lớp (Điểm II = II.1)', sections: ['II.1'], calc: s => s['II.1'] },
+      { id: 'cn_dl', label: '2. Giáo viên chủ nhiệm và dạy lớp (CN×0,3 + DL×0,7)', sections: ['II.1', 'II.2'], calc: s => s['II.2'] * 0.3 + s['II.1'] * 0.7 },
+      { id: 'tt_dl', label: '3. Giáo viên làm tổ trưởng và dạy lớp (TT×0,3 + DL×0,7)', sections: ['II.1', 'II.3'], calc: s => s['II.3'] * 0.3 + s['II.1'] * 0.7 },
+      { id: 'ptt_dl', label: '4. Giáo viên làm phó tổ trưởng và dạy lớp (PTT×0,15 + DL×0,85)', sections: ['II.1', 'II.3'], calc: s => s['II.3'] * 0.15 + s['II.1'] * 0.85 },
+      { id: 'tt_cn_dl', label: '5. Giáo viên làm tổ trưởng, chủ nhiệm và dạy lớp (TT×0,25 + CN×0,25 + DL×0,5)', sections: ['II.1', 'II.2', 'II.3'], calc: s => s['II.3'] * 0.25 + s['II.2'] * 0.25 + s['II.1'] * 0.5 },
+      { id: 'ptt_cn_dl', label: '6. Giáo viên làm phó tổ trưởng, chủ nhiệm và dạy lớp (PTT×0,15 + CN×0,3 + DL×0,55)', sections: ['II.1', 'II.2', 'II.3'], calc: s => s['II.3'] * 0.15 + s['II.2'] * 0.3 + s['II.1'] * 0.55 },
+      { id: 'bt_dl', label: '7. Giáo viên làm BT Đoàn trường và dạy lớp (BT×0,8 + DL×0,2)', sections: ['II.1', 'II.4'], calc: s => s['II.4'] * 0.8 + s['II.1'] * 0.2 },
+      { id: 'pbt_dl', label: '8. Giáo viên làm PBT Đoàn trường và dạy lớp (PBT×0,5 + DL×0,5)', sections: ['II.1', 'II.4'], calc: s => s['II.4'] * 0.5 + s['II.1'] * 0.5 },
+      { id: 'pbt_cn_dl', label: '9. Giáo viên làm PBT Đoàn trường, chủ nhiệm và dạy lớp (PBT×0,25 + CN×0,25 + DL×0,5)', sections: ['II.1', 'II.2', 'II.4'], calc: s => s['II.4'] * 0.25 + s['II.2'] * 0.25 + s['II.1'] * 0.5 },
+      { id: 'nv_hc', label: '10. Nhân viên Văn thư - Kế toán - Thư viện - Thiết bị - Bảo vệ - Phục vụ (II.5)', sections: ['II.5'], calc: s => s['II.5'] },
+      { id: 'cbql', label: '11. Cán bộ quản lý (Điểm II = II.6 + II.7 + II.8)', sections: ['II.6', 'II.7', 'II.8'], calc: s => s['II.6'] + s['II.7'] + s['II.8'] }
+    ];
+
+    /* =====================================================================
+       2. ĐẦY ĐỦ 100% TIÊU CHÍ ĐÁNH GIÁ THEO BIỂU MẪU KPI (I & II.1 -> II.8)
+       ===================================================================== */
+    const KPI_SECTIONS = [
+      {
+        code: 'I', title: 'TIÊU CHÍ CHUNG (30 ĐIỂM)', level: 1, max: 30, group: 'I',
+        subgroups: [
+          {
+            code: 'I.1', title: 'Phẩm chất chính trị, phẩm chất đạo đức và ý thức kỷ luật, kỷ cương trong thực thi nhiệm vụ (10 điểm)', max: 10,
+            items: [
+              { id: 'I_1', stt: '1', max: 1, text: 'Chấp hành đường lối, chủ trương của Đảng, chính sách, pháp luật của Nhà nước và quy định của cơ quan, tổ chức, đơn vị;' },
+              { id: 'I_2', stt: '2', max: 1, text: 'Có lập trường chính trị vững vàng; giữ gìn phẩm chất đạo đức, lối sống lành mạnh; không có biểu hiện suy thoái về tư tưởng chính trị, đạo đức, lối sống;' },
+              { id: 'I_3', stt: '3', max: 1, text: 'Thực hiện đúng chuẩn mực đạo đức nghề nghiệp; trung thực, khách quan, công bằng trong thực hiện nhiệm vụ chuyên môn;' },
+              { id: 'I_4', stt: '4', max: 1, text: 'Không tham nhũng, tiêu cực, lãng phí; không lợi dụng vị trí công tác để vụ lợi; không để người thân, người quen lợi dụng vị trí công tác của mình để trục lợi;' },
+              { id: 'I_5', stt: '5', max: 1, text: 'Có tinh thần đoàn kết, hợp tác trong công tác; tích cực tham gia các hoạt động tập thể, xây dựng môi trường làm việc chuyên nghiệp;' },
+              { id: 'I_6', stt: '6', max: 1, text: 'Có tinh thần tự phê bình và phê bình; chủ động nhận diện hạn chế, khuyết điểm của bản thân và có biện pháp khắc phục;' },
+              { id: 'I_7', stt: '7', max: 1, text: 'Chấp hành sự phân công của tổ chức; thực hiện đầy đủ chức trách, nhiệm vụ được giao;' },
+              { id: 'I_8', stt: '8', max: 1, text: 'Thực hiện các quy định, quy chế, nội quy của cơ quan, tổ chức, đơn vị nơi công tác, phát huy trách nhiệm của cá nhân trong xây dựng tập thể cơ quan, tổ chức, đơn vị;' },
+              { id: 'I_9', stt: '9', max: 1, text: 'Thực hiện việc kê khai và công khai tài sản, thu nhập theo quy định;' },
+              { id: 'I_10', stt: '10', max: 1, text: 'Báo cáo đầy đủ, trung thực, cung cấp thông tin chính xác, khách quan về những nội dung liên quan đến việc thực hiện chức trách, nhiệm vụ được giao và hoạt động của cơ quan, tổ chức, đơn vị với cấp trên khi được yêu cầu.' }
+            ]
+          },
+          {
+            code: 'I.2', title: 'Năng lực chuyên môn, nghiệp vụ theo yêu cầu của vị trí việc làm; tinh thần trách nhiệm; thái độ phục vụ Nhân dân; khả năng phối hợp (10 điểm)', max: 10,
+            items: [
+              { id: 'I_11', stt: '11', max: 1, text: '[I.2.1] Có kiến thức chuyên sâu, toàn diện về lĩnh vực công tác được phân công; hiểu biết đầy đủ về quy định pháp luật, quy trình nghiệp vụ có liên quan đến vị trí việc làm.' },
+              { id: 'I_12', stt: '12', max: 1.5, text: '[I.2.1] Thường xuyên cập nhật kiến thức mới, có khả năng nghiên cứu, phân tích, tổng hợp và vận dụng sáng tạo vào công việc; đáp ứng yêu cầu đổi mới, cải cách hành chính.' },
+              { id: 'I_13', stt: '13', max: 1.5, text: '[I.2.1] Có kỹ năng xử lý công việc độc lập, làm việc nhóm hiệu quả; sử dụng thành thạo công nghệ thông tin và các công cụ hỗ trợ phục vụ chuyên môn, nghiệp vụ.' },
+              { id: 'I_14', stt: '14', max: 1.5, text: '[I.2.2] Nhiệm vụ thường xuyên: Có khả năng vận dụng thành thạo kiến thức chuyên môn, nghiệp vụ để xử lý công việc chuyên môn theo kế hoạch định kỳ; duy trì ổn định chất lượng chuyên môn.' },
+              { id: 'I_15', stt: '15', max: 1.5, text: '[I.2.2] Nhiệm vụ đột xuất: Chủ động đề xuất giải pháp, thực hiện hiệu quả các công việc phát sinh có tính chất chuyên môn cao; có khả năng phản ứng nhanh, chính xác với yêu cầu mới.' },
+              { id: 'I_16', stt: '16', max: 1.5, text: '[I.2.3] Có tinh thần trách nhiệm trong việc nghiên cứu, đề xuất, tham mưu nội dung chuyên môn; chủ động tiếp cận thông tin, kịp thời điều chỉnh cách làm để phù hợp với yêu cầu mới.' },
+              { id: 'I_17', stt: '17', max: 1.5, text: '[I.2.3] Tích cực cập nhật, ứng dụng kiến thức, công nghệ mới trong công việc chuyên môn; có tinh thần cầu thị, phối hợp tốt trong các hoạt động liên quan đến chuyên môn.' }
+            ]
+          },
+          {
+            code: 'I.3', title: 'Năng lực đổi mới, sáng tạo; dám nghĩ, dám làm, dám chịu trách nhiệm vì lợi ích chung trong thực hiện nhiệm vụ (10 điểm)', max: 10,
+            items: [
+              { id: 'I_18', stt: '18', max: 4, text: 'Có sản phẩm, giải pháp đột phá, sáng tạo đem lại giá trị, hiệu quả thiết thực, tác động tích cực đến kết quả thực hiện nhiệm vụ của tổ chức, đơn vị.' },
+              { id: 'I_19', stt: '19', max: 3, text: 'Có tinh thần chịu trách nhiệm trước kết quả công việc; chủ động nhận trách nhiệm khi có sai sót và có biện pháp khắc phục rõ ràng, cụ thể.' },
+              { id: 'I_20', stt: '20', max: 3, text: 'Chủ động đưa ra quyết định trong phạm vi thẩm quyền, không né tránh; có tinh thần tiên phong trong thực hiện những nhiệm vụ mới.' }
+            ]
+          }
+        ]
+      },
+      {
+        code: 'II.1', title: 'Công tác giảng dạy (70 điểm)', level: 2, max: 70, group: 'II.1',
+        subgroups: [
+          {
+            code: 'II.1.1', title: 'Tiêu chí về Số lượng (Mức độ hoàn thành khối lượng công việc được giao)', max: 20,
+            items: [
+              { id: 'II1_1', stt: '1', max: 4, text: '- Thực hiện đủ số tiết giảng dạy định mức theo phân công chuyên môn (2đ). - Dạy đủ các chủ đề/bài học, không cắt xén thời lượng và nội dung (2đ).' },
+              { id: 'II1_2', stt: '2', max: 4, text: '- Soạn đủ 100% Kế hoạch bài dạy (giáo án) bám sát Chương trình GDPT 2018 (2đ). - Tích hợp đầy đủ các nội dung giáo dục bắt buộc (ATGT, pháp luật, chủ quyền biển đảo, môi trường,...) (2đ).' },
+              { id: 'II1_3', stt: '3', max: 6, text: '- Thực hiện đầy đủ số cột điểm kiểm tra thường xuyên và định kỳ (2đ). - Tham gia xây dựng đủ ma trận, bản đặc tả đề kiểm tra (2đ). - Không xảy ra sai sót trong ra đề, coi, chấm, nhập điểm (2đ).' },
+              { id: 'II1_4', stt: '4', max: 2, text: 'Tổ chức giảng dạy tối thiểu đúng số chủ đề/bài học STEM theo kế hoạch của tổ chuyên môn.' },
+              { id: 'II1_5', stt: '5', max: 4, text: '- Dự đủ số buổi SHCM theo hướng nghiên cứu bài học, sinh hoạt chuyên đề (2đ). - Tham gia đầy đủ 100% các buổi sinh hoạt chuyên môn định kỳ theo kế hoạch (2đ).' }
+            ]
+          },
+          {
+            code: 'II.1.2', title: 'Tiêu chí về Chất lượng (Hiệu quả, độ chính xác, quy chuẩn sư phạm)', max: 35,
+            items: [
+              { id: 'II1_6', stt: '6', max: 6, text: '- Kế hoạch bài dạy đổi mới theo định hướng phát triển năng lực phẩm chất người học (3đ). - Ứng dụng công cụ AI, học liệu số và thiết bị dạy học thiết thực, hiệu quả, tiết kiệm (3đ).' },
+              { id: 'II1_7', stt: '7', max: 20, text: '- Tỷ lệ học sinh có điểm kiểm tra định kì đạt trung bình trở lên theo từng lớp đạt chỉ tiêu. - Tỷ lệ học sinh thi Tốt nghiệp đạt trung bình trở lên theo từng lớp đạt chỉ tiêu (Lấy tổng điểm chia cho số lớp được phân công; cộng, trừ điểm theo lớp đạt, không đạt).' },
+              { id: 'II1_8', stt: '8', max: 5, text: '- Đề kiểm tra bám sát ma trận, bản đặc tả, đánh giá thực chất năng lực, tư duy giải quyết vấn đề của học sinh (2đ). - Ra đề kiểm tra, coi, chấm kiểm tra không có sai sót (3đ).' },
+              { id: 'II1_9', stt: '9', max: 2, text: 'Bài học STEM được tổ chức thực chất, phát huy tư duy sáng tạo.' },
+              { id: 'II1_10', stt: '10', max: 2, text: '- Chấp hành nghiêm bảo mật dữ liệu định danh học sinh trên nền tảng AI mở (1đ). - Thực hiện đúng quy định dạy thêm - học thêm (1đ).' }
+            ]
+          },
+          {
+            code: 'II.1.3', title: 'Tiêu chí về Tiến độ (Thời gian thực hiện nhiệm vụ)', max: 15,
+            items: [
+              { id: 'II1_12', stt: '12', max: 5, text: '- Soạn kế hoạch bài dạy nộp phê duyệt đúng thời hạn quy định (3đ). - Cập nhật sổ đầu bài đúng thời gian quy định (2đ).' },
+              { id: 'II1_13', stt: '13', max: 4, text: 'Cập nhật điểm kiểm tra thường xuyên, định kỳ, nhận xét học bạ số lên hệ thống quản lý đúng hạn định của trường và ngành.' },
+              { id: 'II1_14', stt: '14', max: 3, text: 'Nộp đề kiểm tra, ma trận, bản đặc tả đúng thời hạn tổ chuyên môn, nhà trường quy định.' },
+              { id: 'II1_15', stt: '15', max: 3, text: 'Báo cáo danh sách theo dõi học sinh yếu kém, học sinh có chuyển biến kịp thời trước các kỳ sơ kết, tổng kết.' }
+            ]
+          }
+        ]
+      },
+      {
+        code: 'II.2', title: 'Công tác chủ nhiệm (70 điểm)', level: 2, max: 70, group: 'II.2',
+        subgroups: [
+          {
+            code: 'II.2.1', title: 'Tiêu chí về Số lượng', max: 20,
+            items: [
+              { id: 'II2_1', stt: '1', max: 5, text: 'Cập nhật đầy đủ 100% dữ liệu hồ sơ sổ chủ nhiệm trên hệ thống điện tử (vnEdu) theo tuần, tháng, học kỳ.' },
+              { id: 'II2_2', stt: '2', max: 5, text: 'Tổ chức đầy đủ 100% các tiết sinh hoạt cờ, sinh hoạt lớp, hoạt động trải nghiệm, giáo dục kỹ năng sống, kỹ năng số/AI theo kế hoạch năm học.' },
+              { id: 'II2_3', stt: '3', max: 5, text: 'Tổ chức đủ các kỳ họp Cha mẹ học sinh theo quy định của nhà trường (đầu năm, học kỳ I, cuối năm).' },
+              { id: 'II2_4', stt: '4', max: 5, text: 'Lập danh sách phân loại chi tiết 100% các trường hợp học sinh có nguy cơ bỏ học, học sinh có hoàn cảnh khó khăn hoặc vấn đề tâm lý.' }
+            ]
+          },
+          {
+            code: 'II.2.2', title: 'Tiêu chí về Chất lượng', max: 35,
+            items: [
+              { id: 'II2_5', stt: '5', max: 10, text: 'Duy trì sĩ số lớp học tốt; tỷ lệ chuyên cần cao; giảm thiểu hoặc không có học sinh bỏ học giữa chừng.' },
+              { id: 'II2_6', stt: '6', max: 10, text: 'Xây dựng môi trường lớp học đoàn kết, an toàn, không có bạo lực học đường, tệ nạn xã hội; không vi phạm an toàn giao thông nghiêm trọng.' },
+              { id: 'II2_7', stt: '7', max: 5, text: 'Bộ máy tự quản của lớp hoạt động nền nếp, chủ động; thực hiện bình xét thi đua, khen thưởng, kỷ luật học sinh công khai, dân chủ, khách quan.' },
+              { id: 'II2_8', stt: '8', max: 5, text: 'Mối quan hệ phối hợp với phụ huynh và GVBM chặt chẽ; phát hiện sớm và can thiệp hỗ trợ kịp thời các trường hợp học sinh cá biệt/khó khăn.' },
+              { id: 'II2_9', stt: '9', max: 5, text: 'Tư vấn môn học và định hướng nghề nghiệp thiết thực cho học sinh (đặc biệt là hướng nghiệp cho học sinh khối 12).' }
+            ]
+          },
+          {
+            code: 'II.2.3', title: 'Tiêu chí về Tiến độ', max: 15,
+            items: [
+              { id: 'II2_10', stt: '10', max: 3, text: 'Hoàn thành việc kiện toàn ban cán sự lớp và xây dựng kế hoạch chủ nhiệm ngay từ đầu năm học đúng thời gian.' },
+              { id: 'II2_11', stt: '11', max: 5, text: 'Cập nhật tình hình điểm danh chuyên cần hằng ngày; báo cáo sĩ số, đánh giá nề nếp theo tuần, tháng đúng hạn.' },
+              { id: 'II2_12', stt: '12', max: 4, text: 'Hoàn thiện nhận xét hạnh kiểm/kết quả rèn luyện, hoàn thiện hồ sơ học bạ số trên vnEdu đúng mốc thời gian trước khi kết thúc học kỳ/năm học.' },
+              { id: 'II2_13', stt: '13', max: 3, text: 'Phản ánh và giải quyết kịp thời các tình huống đột xuất liên quan đến an toàn, tâm lý của học sinh trong ngày.' }
+            ]
+          }
+        ]
+      },
+      {
+        code: 'II.3', title: 'Công tác tổ trưởng / phó tổ trưởng (70 điểm)', level: 2, max: 70, group: 'II.3',
+        subgroups: [
+          {
+            code: 'II.3.1', title: 'Tiêu chí về Số lượng', max: 20,
+            items: [
+              { id: 'II3_1', stt: '1', max: 4, text: 'Xây dựng đủ 100% các loại kế hoạch hoạt động của tổ: Kế hoạch giáo dục, Kế hoạch kiểm tra đánh giá, Kế hoạch ôn thi tốt nghiệp THPT, bồi dưỡng HSG và phụ đạo học sinh.' },
+              { id: 'II3_2', stt: '2', max: 4, text: 'Tổ chức đủ 100% số kỳ họp tổ định kỳ (ít nhất 2 tuần/lần) và các buổi sinh hoạt chuyên môn theo nghiên cứu bài học, thao giảng, chuyên đề theo kế hoạch nhà trường.' },
+              { id: 'II3_3', stt: '3', max: 4, text: 'Thực hiện đủ số lượt kiểm tra chuyên môn nội bộ (hồ sơ giáo viên, tiến độ chương trình, sử dụng thiết bị, thực hành thí nghiệm) theo kế hoạch đã duyệt.' },
+              { id: 'II3_4', stt: '4', max: 4, text: 'Thực hiện đầy đủ các báo cáo định kỳ và báo cáo đột xuất cho Ban Giám hiệu.' },
+              { id: 'II3_5', stt: '5', max: 4, text: 'Huy động, tổ chức giáo viên trong tổ hướng dẫn, tham gia viết sáng kiến, các cuộc thi KHKT, Ý tưởng khởi nghiệp, thi HSG, GVDG cấp Tỉnh/Sở.' }
+            ]
+          },
+          {
+            code: 'II.3.2', title: 'Tiêu chí về Chất lượng', max: 35,
+            items: [
+              { id: 'II3_6', stt: '6', max: 5, text: '100% giáo viên trong tổ thực hiện đúng chương trình giáo dục, không cắt xén thời lượng; thực hiện nghiêm quy chế kiểm tra đánh giá và quy định về dạy thêm - học thêm.' },
+              { id: 'II3_7', stt: '7', max: 6, text: 'Chỉ tiêu chất lượng bộ môn của tổ đạt hoặc vượt kế hoạch (tỷ lệ học sinh đạt chuẩn, tỷ lệ khá giỏi, tỷ lệ thi đỗ tốt nghiệp THPT).' },
+              { id: 'II3_8', stt: '8', max: 5, text: 'Tổ có học sinh đạt giải trong kỳ thi chọn học sinh giỏi các cấp hoặc đạt giải nghiên cứu khoa học kỹ thuật, ý tưởng khởi nghiệp.' },
+              { id: 'II3_9', stt: '9', max: 5, text: 'Đổi mới hình thức sinh hoạt chuyên môn thực chất (nghiên cứu bài học, ứng dụng AI, STEM, xây dựng kho học liệu số, ngân hàng câu hỏi đề kiểm tra).' },
+              { id: 'II3_10', stt: '10', max: 3, text: 'Tổ chức hướng dẫn, hỗ trợ hiệu quả giáo viên mới, giáo viên còn khó khăn về nghiệp vụ nâng cao năng lực sư phạm.' },
+              { id: 'II3_11', stt: '11', max: 3, text: 'Thực hiện đánh giá giáo viên (chuẩn nghề nghiệp, đánh giá viên chức, bình xét thi đua) khách quan, công tâm, đúng thực chất, tạo động lực phấn đấu.' },
+              { id: 'II3_12', stt: '12', max: 5, text: 'Xây dựng tập thể tổ đoàn kết, gắn bó, môi trường làm việc dân chủ, tích cực; không mất đoàn kết nội bộ, không khiếu nại vượt cấp hoặc vi phạm kỷ luật.' },
+              { id: 'II3_13', stt: '13', max: 3, text: 'Tham mưu trúng, đúng, kịp thời và có giải pháp đột phá cho Ban Giám hiệu nhằm nâng cao chất lượng giáo dục của nhà trường.' }
+            ]
+          },
+          {
+            code: 'II.3.3', title: 'Tiêu chí về Tiến độ', max: 15,
+            items: [
+              { id: 'II3_14', stt: '14', max: 3, text: 'Xây dựng, nộp phê duyệt các loại Kế hoạch tổ đúng thời hạn.' },
+              { id: 'II3_15', stt: '15', max: 4, text: 'Kiểm soát, đôn đốc 100% giáo viên trong tổ thực hiện chương trình giảng dạy đúng phân phối chương trình theo tuần, không dạy dồn, dạy ép hoặc chậm chương trình.' },
+              { id: 'II3_16', stt: '16', max: 4, text: 'Phê duyệt Kế hoạch bài dạy của giáo viên, nộp ma trận, bản đặc tả và đề kiểm tra định kỳ của tổ cho Ban Giám hiệu đúng hạn định.' },
+              { id: 'II3_17', stt: '17', max: 2, text: 'Tổ chức đánh giá, nhận xét, xếp loại giáo viên cuối kỳ, cuối năm hoàn thành đúng mốc thời gian quy định.' },
+              { id: 'II3_18', stt: '18', max: 2, text: 'Gửi báo cáo định kỳ (tuần, tháng, sơ kết, tổng kết) và báo cáo đột xuất về Ban Giám hiệu kịp thời, không bị nhắc nhở.' }
+            ]
+          }
+        ]
+      },
+      {
+        code: 'II.4', title: 'Công tác đoàn thể (70 điểm)', level: 2, max: 70, group: 'II.4',
+        subgroups: [
+          {
+            code: 'II.4.1', title: 'Tiêu chí về Số lượng', max: 20,
+            items: [
+              { id: 'II4_1', stt: '1', max: 3, text: 'Xây dựng đầy đủ 100% chương trình hành động năm học, kế hoạch công tác học kỳ, tháng và các đợt thi đua cao điểm.' },
+              { id: 'II4_2', stt: '2', max: 3, text: 'Triển khai đầy đủ các phong trào lớn: "Học sinh 3 tốt", "Thanh niên tình nguyện", phong trào văn thể mỹ, môi trường.' },
+              { id: 'II4_3', stt: '3', max: 2, text: 'Quản lý sổ sách đoàn vụ, hồ sơ của 100% các chi đoàn học sinh và chi đoàn giáo viên.' },
+              { id: 'II4_4', stt: '4', max: 2, text: 'Tổ chức tối thiểu 04 chuyên đề/diễn đàn/năm: ATGT, phòng chống ma túy/tệ nạn, phòng chống bạo lực học đường, văn hóa ứng xử trên mạng.' },
+              { id: 'II4_5', stt: '5', max: 2, text: 'Mở lớp bồi dưỡng và kết nạp đoàn viên mới đúng chỉ tiêu; giới thiệu đoàn viên ưu tú cho Đảng.' },
+              { id: 'II4_6', stt: '6', max: 2, text: 'Thành lập, phân công và duy trì hoạt động 100% các buổi trực của Đội Cờ đỏ / Thanh niên tình nguyện.' },
+              { id: 'II4_7', stt: '7', max: 2, text: 'Xây dựng và duy trì hiệu quả tối thiểu 02 Câu lạc bộ sở thích (học thuật, nghệ thuật, kỹ năng mềm, STEM).' },
+              { id: 'II4_8', stt: '8', max: 2, text: 'Có ít nhất 01 mô hình, sáng kiến hoặc đề tài đổi mới phương pháp giáo dục thanh niên được công nhận.' },
+              { id: 'II4_9', stt: '9', max: 2, text: 'Vận hành 100% dữ liệu đoàn viên trên môi trường số.' }
+            ]
+          },
+          {
+            code: 'II.4.2', title: 'Tiêu chí về Chất lượng', max: 35,
+            items: [
+              { id: 'II4_10', stt: '10', max: 4, text: 'Đoàn trường được Đoàn cấp trên đánh giá xếp loại từ "Hoàn thành Tốt nhiệm vụ".' },
+              { id: 'II4_11', stt: '11', max: 4, text: '100% chi đoàn đạt loại Khá/Tốt, không có chi đoàn yếu kém.' },
+              { id: 'II4_12', stt: '12', max: 3, text: 'Tỷ lệ đoàn viên, thanh niên tham gia các hoạt động tập thể đạt từ 90% trở lên.' },
+              { id: 'II4_13', stt: '13', max: 3, text: '100% học sinh ký cam kết không vi phạm pháp luật và trật tự ATGT; không để xảy ra vụ việc vi phạm pháp luật nghiêm trọng.' },
+              { id: 'II4_14', stt: '14', max: 3, text: 'Giới thiệu từ 02 – 03 đoàn viên ưu tú (giáo viên trẻ, học sinh giỏi) cho Chi bộ xem xét kết nạp Đảng.' },
+              { id: 'II4_15', stt: '15', max: 3, text: 'Giữ vững trật tự, kỷ cương học đường; kiểm soát tốt đồng phục, phù hiệu, trật tự ATGT khu vực cổng trường.' },
+              { id: 'II4_16', stt: '16', max: 3, text: 'Tổng hợp điểm số thi đua nề nếp các lớp công tâm, khách quan, chính xác.' },
+              { id: 'II4_17', stt: '17', max: 3, text: 'Ngăn chặn kịp thời 100% các nguy cơ xô xát, bạo lực học đường, tụ tập gây mất trật tự.' },
+              { id: 'II4_18', stt: '18', max: 3, text: 'Các CLB hoạt động nền nếp, tạo sân khấu hóa và sân chơi rèn luyện kỹ năng sống bổ ích cho học sinh.' },
+              { id: 'II4_19', stt: '19', max: 3, text: 'Sáng kiến đem lại hiệu quả thực chất trong việc quản lý nề nếp hoặc nâng cao chất lượng hoạt động Đoàn tại trường.' },
+              { id: 'II4_20', stt: '20', max: 3, text: '100% đoàn viên được số hóa dữ liệu chuẩn xác trên Hệ thống Quản lý đoàn viên (App Thanh niên Việt Nam).' }
+            ]
+          },
+          {
+            code: 'II.4.3', title: 'Tiêu chí về Tiến độ', max: 15,
+            items: [
+              { id: 'II4_21', stt: '21', max: 2, text: 'Ban hành Kế hoạch công tác Đoàn năm học trước ngày 30/9 hằng năm.' },
+              { id: 'II4_22', stt: '22', max: 1, text: 'Triển khai kế hoạch các đợt thi đua (20/11, 26/3, Tri ân...) trước thời điểm tổ chức tối thiểu 15 ngày.' },
+              { id: 'II4_23', stt: '23', max: 1, text: 'Nộp báo cáo định kỳ tháng, học kỳ, năm về Xã đoàn và Cấp ủy đúng hạn 100%.' },
+              { id: 'II4_24', stt: '24', max: 2, text: 'Hoàn thành bồi dưỡng và kết nạp đoàn viên mới đợt 26/3 và đợt 19/5 đúng kế hoạch.' },
+              { id: 'II4_25', stt: '25', max: 2, text: 'Hoàn tất hồ sơ giới thiệu đoàn viên ưu tú cho Cấp ủy đúng tiến độ theo từng học kỳ.' },
+              { id: 'II4_26', stt: '26', max: 2, text: 'Cập nhật số liệu học sinh vi phạm lên hệ thống vnEdu trong ngày (trước 17h00).' },
+              { id: 'II4_27', stt: '27', max: 2, text: 'Báo cáo ngay cho BGH tình huống khẩn cấp, an ninh đột xuất trong vòng 10 phút.' },
+              { id: 'II4_28', stt: '28', max: 2, text: 'Chuẩn hóa và làm sạch dữ liệu đoàn viên trên App đúng thời hạn Xã đoàn giao.' },
+              { id: 'II4_29', stt: '29', max: 1, text: 'Đưa tin bài tuyên truyền hoạt động phong trào lên Fanpage/Website trường trong vòng 24h sau sự kiện.' }
+            ]
+          }
+        ]
+      },
+      {
+        code: 'II.5', title: 'Công tác Văn thư - Kế toán – Thư viện – Thiết bị - Bảo vệ - Phục vụ (70 điểm)', level: 2, max: 70, group: 'II.5',
+        subgroups: [
+          {
+            code: 'II.5.1', title: 'Tiêu chí về Số lượng', max: 20,
+            items: [
+              { id: 'II5_1', stt: '1', max: 6, text: 'Hoàn thành 100% khối lượng công việc theo vị trí việc làm và kế hoạch công tác của tổ.' },
+              { id: 'II5_2', stt: '2', max: 3, text: 'Xử lý, cập nhật đầy đủ hồ sơ sổ sách, chứng từ, số liệu số thuộc lĩnh vực phụ trách.' },
+              { id: 'II5_3', stt: '3', max: 4, text: 'Đáp ứng 100% yêu cầu phục vụ các kỳ thi, hội đồng sư phạm, hội nghị, hoạt động giáo dục của trường.' },
+              { id: 'II5_4', stt: '4', max: 3, text: 'Tiếp nhận và xử lý đầy đủ các đề xuất, yêu cầu từ giáo viên, học sinh và CMHS.' },
+              { id: 'II5_5', stt: '5', max: 2, text: 'Có ít nhất 01 giải pháp hoặc sáng kiến cải tiến quy trình công việc nội bộ được áp dụng hiệu quả.' },
+              { id: 'II5_6', stt: '6', max: 2, text: 'Thực hiện số hóa đầy đủ các quy trình nghiệp vụ lên phần mềm quản lý.' }
+            ]
+          },
+          {
+            code: 'II.5.2', title: 'Tiêu chí về Chất lượng', max: 35,
+            items: [
+              { id: 'II5_7', stt: '7', max: 9, text: 'Hồ sơ, sổ sách chuẩn xác, đúng quy định pháp luật; tuyệt đối không để xảy ra sai phạm tài chính, thất thoát tài sản, mất mát thiết bị.' },
+              { id: 'II5_8', stt: '8', max: 6, text: 'Số liệu báo cáo chính xác 100%, không bị trả lại chỉnh sửa.' },
+              { id: 'II5_9', stt: '9', max: 6, text: 'Phục vụ chu đáo, tận tâm, kịp thời; vận hành thông suốt hệ thống mạng, phòng máy, thư viện, thiết bị dạy học, y tế.' },
+              { id: 'II5_10', stt: '10', max: 4, text: 'Mức độ hài lòng của cán bộ, giáo viên, học sinh đạt từ 95% trở lên.' },
+              { id: 'II5_11', stt: '11', max: 4, text: 'Giảm thiểu thời gian giải quyết thủ tục hành chính; tiết kiệm văn phòng phẩm, chi phí vận hành cho nhà trường.' },
+              { id: 'II5_12', stt: '12', max: 6, text: 'Thái độ giao tiếp chuẩn mực, văn minh, lịch sự; bảo mật dữ liệu tuyệt đối, không có phản ánh tiêu cực.' }
+            ]
+          },
+          {
+            code: 'II.5.3', title: 'Tiêu chí về Tiến độ', max: 15,
+            items: [
+              { id: 'II5_13', stt: '13', max: 4, text: '100% nhiệm vụ thường xuyên và đột xuất hoàn thành đúng hạn.' },
+              { id: 'II5_14', stt: '14', max: 3, text: 'Nộp báo cáo định kỳ (tháng, quý, năm) cho Sở GD&ĐT và BGH đúng thời hạn quy định.' },
+              { id: 'II5_15', stt: '15', max: 2, text: 'Chuẩn bị cơ sở vật chất, hồ sơ, thiết bị sẵn sàng trước giờ bắt đầu hoạt động từ 15 – 30 phút.' },
+              { id: 'II5_16', stt: '16', max: 3, text: 'Giải quyết các thủ tục học bạ, cấp bảng điểm, xác nhận, rút hồ sơ, sơ cấp cứu kịp thời, mượn trả sách, thiết bị không để tồn đọng.' },
+              { id: 'II5_17', stt: '17', max: 3, text: 'Cập nhật dữ liệu lên hệ thống số (Cơ sở dữ liệu ngành, vnEdu, phần mềm tài chính, thư viện số...) đúng chu kỳ quy định.' }
+            ]
+          }
+        ]
+      },
+      {
+        code: 'II.6', title: 'Kết quả hoạt động của đơn vị/lĩnh vực được giao quản lý (Dành cho Cán bộ quản lý — 35 điểm)', level: 2, max: 35, group: 'II.6',
+        subgroups: [
+          {
+            code: 'II.6.1', title: 'Kết quả thực hiện kế hoạch đơn vị', max: 35,
+            items: [
+              { id: 'II6_1', stt: '1', max: 35, text: '- Mảng công tác phân công hoàn thành 100% kế hoạch đạt chất lượng cao (15đ). - Chỉ đạo chuyên môn/nề nếp/CSVC đạt chỉ tiêu năm học (10đ). - 100% tổ/bộ phận phụ trách hoàn thành kế hoạch (5đ). - Hoàn thành đủ số tiết dạy định mức CBQL (5đ).' }
+            ]
+          }
+        ]
+      },
+      {
+        code: 'II.7', title: 'Khả năng tổ chức triển khai thực hiện nhiệm vụ (Dành cho Cán bộ quản lý — 20 điểm)', level: 2, max: 20, group: 'II.7',
+        subgroups: [
+          {
+            code: 'II.7.1', title: 'Tổ chức triển khai nhiệm vụ', max: 20,
+            items: [
+              { id: 'II7_2', stt: '2', max: 20, text: '- Xây dựng đủ kế hoạch chuyên môn/nề nếp/CSVC chi tiết theo tháng, quý, học kỳ (7đ). - Trực tiếp theo dõi, đôn đốc hoàn thành 100% kế hoạch (7đ). - Tổ chức thành công sinh hoạt chuyên đề cấp trường/cụm, ngày hội STEM/trải nghiệm (6đ).' }
+            ]
+          }
+        ]
+      },
+      {
+        code: 'II.8', title: 'Năng lực tập hợp, đoàn kết viên chức, người lao động (Dành cho Cán bộ quản lý — 15 điểm)', level: 2, max: 15, group: 'II.8',
+        subgroups: [
+          {
+            code: 'II.8.1', title: 'Tập hợp và đoàn kết nội bộ', max: 15,
+            items: [
+              { id: 'II8_3', stt: '3', max: 15, text: '- 100% các tổ/bộ phận phụ trách đồng thuận, chấp hành tốt điều hành, phân công (8đ). - Tham dự đủ các buổi SHCM định kỳ của các tổ phụ trách (3đ). - Nắm bắt kịp thời tâm tư, hoàn cảnh của các tổ/bộ phận phụ trách (4đ).' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const ITEM_MAP = {};
+    KPI_SECTIONS.forEach(sec => {
+      sec.subgroups.forEach(sg => {
+        sg.items.forEach(it => { ITEM_MAP[it.id] = { ...it, sectionCode: sec.code, subgroupCode: sg.code }; });
+      });
+    });
+
+    /* =====================================================================
+       3. INDEXEDDB LƯU TỆP MINH CHỨNG CỤC BỘ
+       ===================================================================== */
+    const IDB_NAME = 'kpi_hn3_evidence_db';
+    const IDB_STORE = 'files';
+
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveBlobToIDB(id, blob, meta) {
+      const db = await openIDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put({ id, blob, meta });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getBlobFromIDB(id) {
+      const db = await openIDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(id);
+        req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deleteBlobFromIDB(id) {
+      try {
+        const db = await openIDB();
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(id);
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       4. TRẠNG THÁI CHUNG CỦA HỆ THỐNG HỢP NHẤT
+       ===================================================================== */
+    let ACCOUNTS = [];
+    let driveCfg = { mode: 'local', gasUrl: '', gasFolder: DEFAULT_ROOT_FOLDER };
+    let records = {};
+    let loginPortal = 'eval'; // 'eval' | 'admin'
+    let loginRole = 'teacher';
+    let currentUser = null;
+    let currentRecordId = 'gv_xuan';
+    let currentQuarter = 'Q1';
+    let currentMainTab = 'eval';
+    let modalCriterionId = null;
+    let activeViewerUrl = null;
+    let autoSyncTimer = null;
+    let pendingDeleteIndex = -1;
+
+    function createEmptyQuarter() {
+      return {
+        status: 'draft',
+        scores: { self: {}, head: {}, council: {} },
+        evidence: {},
+        notes: { selfStrengths: '', selfWeaknesses: '', headProposal: '', councilComment: '', councilAction: '' }
+      };
+    }
+
+    function createEmptyRecord(id, name, dept, code, dutyMode = 'teach_only') {
+      return {
+        id, name, dept, code, dutyMode,
+        quarters: {
+          Q1: createEmptyQuarter(),
+          Q2: createEmptyQuarter(),
+          Q3: createEmptyQuarter(),
+          Q4: createEmptyQuarter()
+        },
+        yearly: { bonus: 0, strengths: '', weaknesses: '', councilComment: '', councilAction: '' }
+      };
+    }
+
+    function createInitialRecords() {
+      const recs = {
+        gv_xuan: createEmptyRecord('gv_xuan', 'Nguyễn Thanh Xuân', 'Tin học', 'V.07.05.14', 'tt_dl'),
+        gv_minh: createEmptyRecord('gv_minh', 'Trần Văn Minh', 'Tin học', 'V.07.05.15', 'cn_dl'),
+        gv_lan: createEmptyRecord('gv_lan', 'Lê Thị Lan', 'Toán', 'V.07.05.15', 'teach_only')
+      };
+
+      const q1 = recs.gv_xuan.quarters.Q1;
+      q1.status = 'head_approved';
+      ['I', 'II.1', 'II.3'].forEach(secCode => {
+        const sec = KPI_SECTIONS.find(s => s.code === secCode);
+        sec.subgroups.forEach(sg => sg.items.forEach(it => {
+          let val = it.max;
+          if (it.id === 'II3_6') val = 4;
+          if (it.id === 'II3_13') val = 2;
+          q1.scores.self[it.id] = val;
+          q1.scores.head[it.id] = val;
+        }));
+      });
+      q1.notes.selfStrengths = 'Hoàn thành xuất sắc công tác giảng dạy và điều hành Tổ Tin học trong Quý I.';
+      q1.notes.headProposal = 'Tổ đề xuất: Hoàn thành xuất sắc nhiệm vụ.';
+      return recs;
+    }
+
+    function getAdminCreds() {
+      try {
+        const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function loadAccounts() {
+      try {
+        const raw = localStorage.getItem(ACCOUNTS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS));
+    }
+
+    function loadDriveCfg() {
+      try {
+        const raw = localStorage.getItem(DRIVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.mode === 'gas' && parsed.gasUrl) return parsed;
+          if (DEFAULT_GAS_URL) return { mode: 'gas', gasUrl: DEFAULT_GAS_URL, gasFolder: DEFAULT_ROOT_FOLDER };
+          return parsed;
+        }
+      } catch (e) {}
+      if (DEFAULT_GAS_URL) return { mode: 'gas', gasUrl: DEFAULT_GAS_URL, gasFolder: DEFAULT_ROOT_FOLDER };
+      return { mode: 'local', gasUrl: '', gasFolder: DEFAULT_ROOT_FOLDER };
+    }
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && Object.keys(parsed).length) return parsed;
+        }
+      } catch (e) {}
+      return createInitialRecords();
+    }
+
+    async function postGas(payload, customUrl) {
+      const targetUrl = customUrl || driveCfg.gasUrl;
+      const r = await fetch(targetUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await r.json();
+    }
+
+    function persistAccounts(pushCloud = true) {
+      try {
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(ACCOUNTS));
+        if (syncChannel) syncChannel.postMessage({ type: 'accounts_updated' });
+      } catch (e) {}
+      ensureRecordsForAccounts();
+      if (pushCloud && driveCfg.mode === 'gas' && driveCfg.gasUrl) {
+        const creds = getAdminCreds();
+        if (creds) {
+          postGas({
+            action: 'saveAccounts',
+            rootFolder: driveCfg.gasFolder || DEFAULT_ROOT_FOLDER,
+            adminUser: creds.u,
+            adminPass: creds.p,
+            accounts: ACCOUNTS
+          }).catch(() => {});
+        }
+      }
+    }
+
+    function persistDriveCfg() {
+      try {
+        localStorage.setItem(DRIVE_KEY, JSON.stringify(driveCfg));
+        if (syncChannel) syncChannel.postMessage({ type: 'drive_updated' });
+      } catch (e) {}
+      updateDriveBadge();
+    }
+
+    function ensureRecordsForAccounts() {
+      ACCOUNTS.forEach(acc => {
+        if (acc.role === 'teacher') {
+          const rid = acc.recordId || acc.username;
+          if (!records[rid]) {
+            records[rid] = createEmptyRecord(rid, acc.name, acc.dept || 'Tin học', acc.code || 'V.07.05.15', 'teach_only');
+          }
+        }
+      });
+      Object.values(records).forEach(rec => {
+        if (!rec.quarters) rec.quarters = {};
+        QUARTERS.forEach(q => {
+          if (!rec.quarters[q.id]) rec.quarters[q.id] = createEmptyQuarter();
+          const qd = rec.quarters[q.id];
+          if (!qd.scores) qd.scores = { self: {}, head: {}, council: {} };
+          if (!qd.scores.self) qd.scores.self = {};
+          if (!qd.scores.head) qd.scores.head = {};
+          if (!qd.scores.council) qd.scores.council = {};
+          if (!qd.evidence) qd.evidence = {};
+          if (!qd.notes) qd.notes = { selfStrengths: '', selfWeaknesses: '', headProposal: '', councilComment: '', councilAction: '' };
+        });
+        if (!rec.yearly) rec.yearly = { bonus: 0, strengths: '', weaknesses: '', councilComment: '', councilAction: '' };
+      });
+    }
+
+    function saveAllLocal(triggerDriveSync = true) {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(records));
+        if (syncChannel) syncChannel.postMessage({ type: 'records_updated' });
+      } catch (e) {}
+      if (triggerDriveSync) scheduleDriveAutoSync();
+    }
+
+    function scheduleDriveAutoSync() {
+      if (driveCfg.mode !== 'gas' || !driveCfg.gasUrl || !currentUser) return;
+      const badge = document.getElementById('drive-mode-badge');
+      if (badge) badge.textContent = 'Đang đồng bộ lên Google Drive...';
+      clearTimeout(autoSyncTimer);
+      autoSyncTimer = setTimeout(async () => {
+        const rec = records[currentRecordId];
+        if (!rec) return;
+        const qd = rec.quarters && rec.quarters[currentQuarter];
+        const editCol = getActiveEditColumn() || 'self';
+        const quarterPatch = qd ? {
+          status: qd.status,
+          colScores: (qd.scores && qd.scores[editCol]) ? qd.scores[editCol] : {},
+          evidence: qd.evidence || {},
+          notes: editCol === 'self'
+            ? { selfStrengths: qd.notes.selfStrengths || '', selfWeaknesses: qd.notes.selfWeaknesses || '' }
+            : (editCol === 'head'
+              ? { headProposal: qd.notes.headProposal || '' }
+              : { councilComment: qd.notes.councilComment || '', councilAction: qd.notes.councilAction || '' })
+        } : null;
+
+        try {
+          const res = await postGas({
+            action: 'saveRecord',
+            rootFolder: driveCfg.gasFolder || DEFAULT_ROOT_FOLDER,
+            recordId: rec.id,
+            quarterId: currentQuarter,
+            editCol,
+            editRole: currentUser.role,
+            meta: { name: rec.name, dept: rec.dept, code: rec.code, dutyMode: rec.dutyMode },
+            quarterPatch,
+            yearly: rec.yearly || {},
+            fullRecord: rec
+          });
+          if (res && res.status === 'unknown') {
+            await postGas({
+              action: 'saveData',
+              rootFolder: driveCfg.gasFolder || DEFAULT_ROOT_FOLDER,
+              records
+            });
+          }
+          if (badge) {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            badge.textContent = `Google Drive: Đã đồng bộ (${hh}:${mm})`;
+          }
+        } catch (e) {
+          if (badge) badge.textContent = 'Mất kết nối Drive (đã lưu tạm trên máy)';
+        }
+      }, 1200);
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toast(msg) {
+      const box = document.getElementById('toast-box');
+      const d = document.createElement('div');
+      d.className = 'toast';
+      d.textContent = msg;
+      box.appendChild(d);
+      setTimeout(() => d.remove(), 3200);
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    }
+
+    function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+    function fmtNum(n) { const v = round2(n); return Number.isInteger(v) ? String(v) : String(v); }
+
+    function classifyScore(score) {
+      const s = Number(score) || 0;
+      if (s <= 0) return 'Chưa chấm';
+      if (s >= 90) return 'Hoàn thành xuất sắc nhiệm vụ';
+      if (s >= 70) return 'Hoàn thành tốt nhiệm vụ';
+      if (s >= 50) return 'Hoàn thành nhiệm vụ';
+      return 'Không hoàn thành nhiệm vụ';
+    }
+
+    /* =====================================================================
+       5. ĐIỀU HƯỚNG CHUYỂN ĐỔI QUA LẠI GIỮA 2 TRANG (ĐÁNH GIÁ <-> QUẢN TRỊ)
+       ===================================================================== */
+    function showOnlyScreen(screenId) {
+      ['login-screen', 'app-screen', 'admin-app'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== screenId);
+      });
+    }
+
+    function setLoginPortal(portal) {
+      loginPortal = portal;
+      document.getElementById('pbtn-eval').classList.toggle('active', portal === 'eval');
+      document.getElementById('pbtn-admin').classList.toggle('active', portal === 'admin');
+      document.getElementById('form-eval-login').classList.toggle('hidden', portal !== 'eval');
+      document.getElementById('form-admin-login').classList.toggle('hidden', portal !== 'admin');
+      document.getElementById('login-main-title').textContent =
+        portal === 'eval' ? 'ĐÁNH GIÁ, CHẤM ĐIỂM VIÊN CHỨC' : 'TRANG QUẢN TRỊ HỆ THỐNG KPI';
+      document.getElementById('login-err').classList.add('hidden');
+      document.getElementById('adm-err').classList.add('hidden');
+      updateLoginBackButton();
+    }
+
+    function updateLoginBackButton() {
+      const bar = document.getElementById('login-back-bar');
+      const btn = document.getElementById('btn-login-back');
+      if (loginPortal === 'admin' && currentUser) {
+        btn.textContent = `Quay lại Trang Đánh giá (${currentUser.name})`;
+        bar.classList.remove('hidden');
+      } else if (loginPortal === 'eval' && getAdminCreds()) {
+        btn.textContent = 'Quay lại Trang Quản trị';
+        bar.classList.remove('hidden');
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function returnToActiveWorkspace() {
+      if (loginPortal === 'admin' && currentUser) {
+        showOnlyScreen('app-screen');
+      } else if (loginPortal === 'eval' && getAdminCreds()) {
+        enterAdmin();
+      }
+    }
+
+    function switchToAdminPortal() {
+      // Nếu đã có phiên quản trị (hoặc đang đăng nhập Hiệu trưởng) thì vào thẳng Trang Quản trị
+      if (getAdminCreds()) {
+        enterAdmin();
+        return;
+      }
+      setLoginPortal('admin');
+      showOnlyScreen('login-screen');
+    }
+
+    async function switchToEvalPortal() {
+      // Nếu đã đăng nhập Trang Đánh giá trước đó thì mở lại ngay
+      if (currentUser) {
+        ensureRecordsForAccounts();
+        updateDriveBadge();
+        showOnlyScreen('app-screen');
+        if (currentMainTab === 'eval') renderEvalView();
+        if (currentMainTab === 'summary') renderSummaryView();
+        if (currentMainTab === 'list') renderList();
+        return;
+      }
+      // Nếu đang đăng nhập Quản trị bằng tài khoản Hiệu trưởng thì vào thẳng Trang Đánh giá với quyền Hiệu trưởng
+      const creds = getAdminCreds();
+      if (creds) {
+        const matchedPrincipal = ACCOUNTS.find(a => a.role === 'principal' && a.username === creds.u);
+        if (matchedPrincipal) {
+          currentUser = {
+            username: matchedPrincipal.username,
+            role: matchedPrincipal.role,
+            name: matchedPrincipal.name,
+            dept: matchedPrincipal.dept,
+            code: matchedPrincipal.code,
+            recordId: '',
+            ownRecordId: ''
+          };
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+          await enterApp();
+          return;
+        }
+      }
+      // Ngược lại mở form đăng nhập Trang Đánh giá
+      setLoginPortal('eval');
+      showOnlyScreen('login-screen');
+    }
+
+    /* =====================================================================
+       6. TÍNH ĐIỂM TRỌNG SỐ & 4 QUÝ
+       ===================================================================== */
+    function getDutyObj(dutyId) {
+      return DUTY_MODES.find(d => d.id === dutyId) || DUTY_MODES[0];
+    }
+
+    function calcColumnResult(rec, qId, col) {
+      const qd = rec.quarters[qId];
+      const map = (qd && qd.scores && qd.scores[col]) ? qd.scores[col] : {};
+      const secTotals = {};
+      KPI_SECTIONS.forEach(sec => {
+        let sum = 0;
+        sec.subgroups.forEach(sg => {
+          sg.items.forEach(it => {
+            const v = parseFloat(map[it.id]);
+            if (!isNaN(v) && v > 0) sum += Math.min(v, it.max);
+          });
+        });
+        secTotals[sec.code] = round2(sum);
+      });
+      const duty = getDutyObj(rec.dutyMode);
+      const secI = round2(secTotals['I'] || 0);
+      const secII = round2(duty.calc(secTotals) || 0);
+      const total = round2(secI + secII);
+      return { secI, secII, total, secTotals };
+    }
+
+    function getOfficialQuarterScore(rec, qId) {
+      const c = calcColumnResult(rec, qId, 'council').total;
+      if (c > 0) return c;
+      const h = calcColumnResult(rec, qId, 'head').total;
+      if (h > 0) return h;
+      return calcColumnResult(rec, qId, 'self').total;
+    }
+
+    function calcYearlySummary(rec) {
+      const qScores = {};
+      let sum4 = 0;
+      let countScored = 0;
+      QUARTERS.forEach(q => {
+        const val = getOfficialQuarterScore(rec, q.id);
+        qScores[q.id] = val;
+        sum4 += val;
+        if (val > 0) countScored++;
+      });
+      const avg4 = countScored > 0 ? round2(sum4 / countScored) : 0;
+      const bonus = round2(parseFloat(rec.yearly && rec.yearly.bonus) || 0);
+      const finalScore = countScored > 0 ? round2(Math.min(100, avg4 + bonus)) : 0;
+      return { qScores, sum4: round2(sum4), avg4, bonus, finalScore, countScored };
+    }
+
+    /* =====================================================================
+       7. ĐĂNG NHẬP TRANG ĐÁNH GIÁ & PHÂN QUYỀN
+       ===================================================================== */
+    function selectLoginRole(role) {
+      loginRole = role;
+      ['teacher', 'head', 'principal'].forEach(r => {
+        document.getElementById('rtab-' + r).classList.toggle('active', r === role);
+      });
+      document.getElementById('login-err').classList.add('hidden');
+    }
+
+    function getActiveEditColumn() {
+      if (!currentUser) return null;
+      if (currentUser.role === 'teacher') return 'self';
+      if (currentUser.role === 'head') return 'head';
+      if (currentUser.role === 'principal') return 'council';
+      return null;
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      ACCOUNTS = loadAccounts();
+      driveCfg = loadDriveCfg();
+
+      const u = document.getElementById('inp-user').value.trim();
+      const p = document.getElementById('inp-pass').value.trim();
+      const err = document.getElementById('login-err');
+      const btn = document.getElementById('btn-login-submit');
+
+      if (driveCfg.mode === 'gas' && driveCfg.gasUrl) {
+        if (btn) { btn.disabled = true; btn.textContent = 'Đang đăng nhập...'; }
+        try {
+          const res = await postGas({
+            action: 'login',
+            rootFolder: driveCfg.gasFolder || DEFAULT_ROOT_FOLDER,
+            username: u,
+            password: p,
+            role: loginRole
+          });
+          if (btn) { btn.disabled = false; btn.textContent = 'Đăng nhập Đánh giá'; }
+          if (res && res.status === 'ok' && res.user) {
+            err.classList.add('hidden');
+            currentUser = res.user;
+            if (currentUser.role === 'teacher') {
+              const rid = currentUser.recordId || currentUser.username;
+              currentUser.recordId = rid;
+              if (!records[rid]) {
+                records[rid] = createEmptyRecord(rid, currentUser.name, currentUser.dept || 'Tin học', currentUser.code || 'V.07.05.15', 'teach_only');
+              }
+            }
+            if (currentUser.role === 'principal') {
+              sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ u, p }));
+            }
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+            await enterApp();
+            toast(`Xin chào ${currentUser.name}.`);
+            return;
+          }
+          if (res && res.status === 'wrong_role') {
+            err.textContent = 'Tài khoản đúng nhưng bạn đang chọn nhầm vai trò đăng nhập ở phía trên.';
+            err.classList.remove('hidden');
+            return;
+          }
+          if (res && res.status === 'invalid') {
+            err.textContent = 'Tên đăng nhập hoặc mật khẩu không đúng.';
+            err.classList.remove('hidden');
+            return;
+          }
+        } catch (netErr) {
+          if (btn) { btn.disabled = false; btn.textContent = 'Đăng nhập Đánh giá'; }
+        }
+      }
+
+      const matched = ACCOUNTS.find(a => a.username === u && a.pass === p && a.role === loginRole);
+      if (!matched) {
+        const wrongRole = ACCOUNTS.find(a => a.username === u && a.pass === p);
+        err.textContent = wrongRole
+          ? 'Tài khoản đúng nhưng bạn đang chọn nhầm vai trò đăng nhập ở phía trên.'
+          : 'Tên đăng nhập hoặc mật khẩu không đúng.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      err.classList.add('hidden');
+      currentUser = {
+        username: matched.username,
+        role: matched.role,
+        name: matched.name,
+        dept: matched.dept,
+        code: matched.code,
+        recordId: matched.recordId || '',
+        ownRecordId: matched.ownRecordId || ''
+      };
+      if (currentUser.role === 'principal') {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ u, p }));
+      }
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+      await enterApp();
+      toast(`Xin chào ${currentUser.name}.`);
+    }
+
+    async function enterApp() {
+      ensureRecordsForAccounts();
+      showOnlyScreen('app-screen');
+
+      document.getElementById('hdr-user-text').textContent = `${currentUser.name} (${ROLE_LABELS[currentUser.role] || currentUser.role})`;
+      document.getElementById('tab-list').classList.toggle('hidden', currentUser.role === 'teacher');
+
+      if (currentUser.role === 'teacher') {
+        currentRecordId = currentUser.recordId || currentUser.username;
+        if (!records[currentRecordId]) {
+          records[currentRecordId] = createEmptyRecord(currentRecordId, currentUser.name, currentUser.dept || 'Tin học', currentUser.code || 'V.07.05.15', 'teach_only');
+        }
+      } else if (currentUser.role === 'head') {
+        const deptRecs = Object.values(records).filter(r => r.dept === currentUser.dept);
+        currentRecordId = (deptRecs[0] && deptRecs[0].id) || Object.keys(records)[0];
+      } else {
+        currentRecordId = records[currentRecordId] ? currentRecordId : Object.keys(records)[0];
+      }
+
+      populateDutySelect();
+      updateDriveBadge();
+      switchMainTab('eval');
+
+      if (driveCfg.mode === 'gas' && driveCfg.gasUrl) {
+        await loadFromDriveQuiet(false);
+      }
+    }
+
+    function logoutEval() {
+      sessionStorage.removeItem(SESSION_KEY);
+      if (currentUser && currentUser.role === 'principal') {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      }
+      currentUser = null;
+      document.getElementById('inp-pass').value = '';
+      setLoginPortal('eval');
+      showOnlyScreen('login-screen');
+    }
+
+    function switchMainTab(tab) {
+      currentMainTab = tab;
+      ['eval', 'summary', 'list'].forEach(t => {
+        const v = document.getElementById('view-' + t);
+        const b = document.getElementById('tab-' + t);
+        if (v) v.classList.toggle('hidden', t !== tab);
+        if (b) b.classList.toggle('active', t === tab);
+      });
+      if (tab === 'eval') renderEvalView();
+      if (tab === 'summary') renderSummaryView();
+      if (tab === 'list') {
+        renderList();
+        if (driveCfg.mode === 'gas' && driveCfg.gasUrl) loadFromDriveQuiet(false);
+      }
+    }
+
+    function selectQuarter(qId) {
+      currentQuarter = qId;
+      QUARTERS.forEach(q => {
+        const btn = document.getElementById('qbtn-' + q.id);
+        if (btn) btn.classList.toggle('active', q.id === qId);
+      });
+      renderEvalView();
+    }
+
+    function updateDriveBadge() {
+      const el = document.getElementById('drive-mode-badge');
+      const isOnline = Boolean(driveCfg.mode === 'gas' && driveCfg.gasUrl);
+      if (el) {
+        el.textContent = isOnline
+          ? `Google Drive: ${driveCfg.gasFolder || 'Đã kết nối'}`
+          : 'Lưu cục bộ (IndexedDB)';
+      }
+      const refBtn = document.getElementById('btn-refresh-online');
+      if (refBtn) refBtn.classList.toggle('hidden', !isOnline);
+    }
+
+    /* =====================================================================
+       8. PHIẾU ĐÁNH GIÁ & NHẬP ĐIỂM TRỰC TIẾP
+       ===================================================================== */
+    function populateDutySelect() {
+      const sel = document.getElementById('sel-duty');
+      if (!sel) return;
+      sel.innerHTML = DUTY_MODES.map(d => `<option value="${d.id}">${escapeHtml(d.label)}</option>`).join('');
+    }
+
+    function changeDutyMode(modeId) {
+      const rec = records[currentRecordId];
+      if (!rec) return;
+      rec.dutyMode = modeId;
+      saveAllLocal(true);
+      renderEvalTable();
+    }
+
+    function renderEvalView() {
+      const rec = records[currentRecordId];
+      if (!rec) return;
+      const qMeta = QUARTERS.find(q => q.id === currentQuarter) || QUARTERS[0];
+      const qd = rec.quarters[currentQuarter];
+
+      document.getElementById('eval-title').textContent = `PHIẾU TỰ ĐÁNH GIÁ, CHẤM ĐIỂM VIÊN CHỨC — ${qMeta.label.toUpperCase()}`;
+      document.getElementById('eval-status-tag').textContent = STATUS_LABELS[qd.status] || 'Đang tự chấm';
+      document.getElementById('info-name').textContent = rec.name;
+      document.getElementById('info-code').textContent = rec.code || '—';
+      document.getElementById('info-dept').textContent = rec.dept || '—';
+      document.getElementById('info-period').textContent = `2026 – 2027 • ${qMeta.label}`;
+
+      const dutySel = document.getElementById('sel-duty');
+      dutySel.value = rec.dutyMode || 'teach_only';
+      dutySel.disabled = !(currentUser.role === 'teacher' || currentUser.role === 'principal');
+
+      const isTeacher = currentUser.role === 'teacher';
+      const isHead = currentUser.role === 'head';
+      const isPrincipal = currentUser.role === 'principal';
+
+      const nStr = document.getElementById('note-self-str');
+      const nWeak = document.getElementById('note-self-weak');
+      const nHead = document.getElementById('note-head-prop');
+      const nCmt = document.getElementById('note-council-cmt');
+      const nAct = document.getElementById('note-council-act');
+
+      nStr.value = qd.notes.selfStrengths || '';
+      nWeak.value = qd.notes.selfWeaknesses || '';
+      nHead.value = qd.notes.headProposal || '';
+      nCmt.value = qd.notes.councilComment || '';
+      nAct.value = qd.notes.councilAction || '';
+
+      nStr.disabled = !isTeacher;
+      nWeak.disabled = !isTeacher;
+      nHead.disabled = !isHead;
+      nCmt.disabled = !isPrincipal;
+      nAct.disabled = !isPrincipal;
+
+      document.getElementById('btn-submit-self').disabled = !isTeacher;
+      document.getElementById('btn-submit-head').disabled = !isHead;
+      document.getElementById('btn-submit-council').disabled = !isPrincipal;
+
+      renderEvalTable();
+    }
+
+    function renderEvidenceCellHtml(qd, itemId) {
+      const list = (qd.evidence && qd.evidence[itemId]) ? qd.evidence[itemId] : [];
+      const itemsHtml = list.map((ev, idx) => {
+        const tag = ROLE_SHORT[ev.uploadedRole || 'teacher'] || 'GV';
+        const canDel = currentUser.role === 'principal' || (ev.uploadedRole || 'teacher') === currentUser.role;
+        const driveBtn = ev.driveUrl
+          ? `<a href="${escapeHtml(ev.driveUrl)}" target="_blank" rel="noopener" class="btn btn-xs" style="text-decoration:none;">Drive</a>`
+          : '';
+        const delBtn = canDel
+          ? `<button type="button" class="btn btn-xs" onclick="deleteEvidence('${itemId}', ${idx})">Xóa</button>`
+          : '';
+        return `
+          <div class="ev-item">
+            <span class="ev-name" title="${escapeHtml(ev.name)}">[${tag}] ${escapeHtml(ev.name)}</span>
+            <div class="ev-actions">
+              <button type="button" class="btn btn-xs" onclick="openEvidenceViewer('${itemId}', ${idx})">Xem</button>
+              ${driveBtn}
+              ${delBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="ev-list">${itemsHtml}</div>
+        <div class="ev-btn-row">
+          <button type="button" class="btn btn-xs" onclick="openUploadModal('${itemId}')">+ Tệp</button>
+          <button type="button" class="btn btn-xs" onclick="openLinkModal('${itemId}')">+ Link</button>
+        </div>
+      `;
+    }
+
+    function renderEvalTable() {
+      const rec = records[currentRecordId];
+      if (!rec) return;
+      const qd = rec.quarters[currentQuarter];
+      const duty = getDutyObj(rec.dutyMode);
+      const onlyRelevant = document.getElementById('chk-relevant').checked;
+      const editCol = getActiveEditColumn();
+
+      const resSelf = calcColumnResult(rec, currentQuarter, 'self');
+      const resHead = calcColumnResult(rec, currentQuarter, 'head');
+      const resCouncil = calcColumnResult(rec, currentQuarter, 'council');
+
+      const rows = [];
+      let printedIIHeader = false;
+
+      KPI_SECTIONS.forEach(sec => {
+        const isSectionII = sec.code.startsWith('II.');
+        const isRelevant = !isSectionII || duty.sections.includes(sec.code);
+        if (onlyRelevant && !isRelevant) return;
+
+        if (isSectionII && !printedIIHeader) {
+          printedIIHeader = true;
+          rows.push(`
+            <tr class="row-l1">
+              <td class="td-center">II</td>
+              <td>KẾT QUẢ THỰC HIỆN NHIỆM VỤ CHUYÊN MÔN THEO VỊ TRÍ VIỆC LÀM (70 ĐIỂM)</td>
+              <td class="td-center">70</td>
+              <td class="td-center" id="sub-II-self">${fmtNum(resSelf.secII)}</td>
+              <td class="td-center" id="sub-II-head">${fmtNum(resHead.secII)}</td>
+              <td class="td-center" id="sub-II-council">${fmtNum(resCouncil.secII)}</td>
+              <td></td>
+            </tr>
+          `);
+        }
+
+        const clsSec = sec.level === 1 ? 'row-l1' : 'row-l2';
+        const mutedCls = isRelevant ? '' : ' row-muted';
+        rows.push(`
+          <tr class="${clsSec}${mutedCls}">
+            <td class="td-center">${escapeHtml(sec.code)}</td>
+            <td>${escapeHtml(sec.title)}</td>
+            <td class="td-center">${fmtNum(sec.max)}</td>
+            <td class="td-center" id="sub-${sec.code.replace('.', '_')}-self">${fmtNum(resSelf.secTotals[sec.code] || 0)}</td>
+            <td class="td-center" id="sub-${sec.code.replace('.', '_')}-head">${fmtNum(resHead.secTotals[sec.code] || 0)}</td>
+            <td class="td-center" id="sub-${sec.code.replace('.', '_')}-council">${fmtNum(resCouncil.secTotals[sec.code] || 0)}</td>
+            <td></td>
+          </tr>
+        `);
+
+        sec.subgroups.forEach(sg => {
+          rows.push(`
+            <tr class="row-l3${mutedCls}">
+              <td class="td-center">${escapeHtml(sg.code)}</td>
+              <td>${escapeHtml(sg.title)}</td>
+              <td class="td-center">${fmtNum(sg.max)}</td>
+              <td></td><td></td><td></td><td></td>
+            </tr>
+          `);
+
+          sg.items.forEach(it => {
+            const vSelf = qd.scores.self[it.id] !== undefined ? qd.scores.self[it.id] : '';
+            const vHead = qd.scores.head[it.id] !== undefined ? qd.scores.head[it.id] : '';
+            const vCouncil = qd.scores.council[it.id] !== undefined ? qd.scores.council[it.id] : '';
+
+            rows.push(`
+              <tr class="row-item${mutedCls}">
+                <td class="td-center">${escapeHtml(it.stt)}</td>
+                <td>${escapeHtml(it.text)}</td>
+                <td class="td-center" style="font-weight:700;">${fmtNum(it.max)}</td>
+                <td class="td-center">
+                  <input type="number" class="score-inp" min="0" max="${it.max}" step="0.5"
+                    value="${vSelf}" ${editCol === 'self' ? '' : 'disabled'}
+                    oninput="onScoreInput('${it.id}', 'self', this)"
+                    onblur="onScoreBlur('${it.id}', 'self', this)" />
+                </td>
+                <td class="td-center">
+                  <input type="number" class="score-inp" min="0" max="${it.max}" step="0.5"
+                    value="${vHead}" ${editCol === 'head' ? '' : 'disabled'}
+                    oninput="onScoreInput('${it.id}', 'head', this)"
+                    onblur="onScoreBlur('${it.id}', 'head', this)" />
+                </td>
+                <td class="td-center">
+                  <input type="number" class="score-inp" min="0" max="${it.max}" step="0.5"
+                    value="${vCouncil}" ${editCol === 'council' ? '' : 'disabled'}
+                    oninput="onScoreInput('${it.id}', 'council', this)"
+                    onblur="onScoreBlur('${it.id}', 'council', this)" />
+                </td>
+                <td id="ev-cell-${it.id}">${renderEvidenceCellHtml(qd, it.id)}</td>
+              </tr>
+            `);
+          });
+        });
+      });
+
+      rows.push(`
+        <tr class="row-total">
+          <td colspan="2">
+            TỔNG ĐIỂM ĐÁNH GIÁ (I + II) — ${escapeHtml(duty.label)}<br />
+            <span style="font-weight:400; font-size:12px;">
+              Cá nhân: <b id="tot-cls-self">${classifyScore(resSelf.total)}</b> |
+              Tổ: <b id="tot-cls-head">${classifyScore(resHead.total)}</b> |
+              Hội đồng: <b id="tot-cls-council">${classifyScore(resCouncil.total)}</b>
+            </span>
+          </td>
+          <td class="td-center">100</td>
+          <td class="td-center" style="font-size:15px;" id="tot-self">${fmtNum(resSelf.total)}</td>
+          <td class="td-center" style="font-size:15px;" id="tot-head">${fmtNum(resHead.total)}</td>
+          <td class="td-center" style="font-size:15px;" id="tot-council">${fmtNum(resCouncil.total)}</td>
+          <td style="font-size:11.5px; font-weight:400;">
+            &ge;90: Xuất sắc | 70-&lt;90: Tốt<br />50-&lt;70: Hoàn thành | &lt;50: Không HT
+          </td>
+        </tr>
+      `);
+
+      document.getElementById('kpi-tbody').innerHTML = rows.join('');
+    }
+
+    function updateTotalsInDom() {
+      const rec = records[currentRecordId];
+      if (!rec) return;
+      ['self', 'head', 'council'].forEach(col => {
+        const res = calcColumnResult(rec, currentQuarter, col);
+        const elII = document.getElementById(`sub-II-${col}`);
+        if (elII) elII.textContent = fmtNum(res.secII);
+        KPI_SECTIONS.forEach(sec => {
+          const elSec = document.getElementById(`sub-${sec.code.replace('.', '_')}-${col}`);
+          if (elSec) elSec.textContent = fmtNum(res.secTotals[sec.code] || 0);
+        });
+        const elTot = document.getElementById(`tot-${col}`);
+        if (elTot) elTot.textContent = fmtNum(res.total);
+        const elCls = document.getElementById(`tot-cls-${col}`);
+        if (elCls) elCls.textContent = classifyScore(res.total);
+      });
+    }
+
+    function onScoreInput(itemId, col, inputEl) {
+      const rec = records[currentRecordId];
+      const item = ITEM_MAP[itemId];
+      if (!rec || !item) return;
+      const qd = rec.quarters[currentQuarter];
+      const raw = inputEl.value.trim();
+
+      if (raw === '') {
+        delete qd.scores[col][itemId];
+      } else {
+        let num = parseFloat(raw);
+        if (isNaN(num)) return;
+        if (num < 0) { num = 0; inputEl.value = '0'; }
+        if (num > item.max) { num = item.max; inputEl.value = String(item.max); }
+        qd.scores[col][itemId] = round2(num);
+      }
+      updateTotalsInDom();
+      saveAllLocal(true);
+    }
+
+    function onScoreBlur(itemId, col, inputEl) {
+      const rec = records[currentRecordId];
+      const item = ITEM_MAP[itemId];
+      if (!rec || !item) return;
+      const qd = rec.quarters[currentQuarter];
+      const raw = inputEl.value.trim();
+      if (raw === '') {
+        delete qd.scores[col][itemId];
+      } else {
+        let num = parseFloat(raw);
+        if (isNaN(num) || num < 0) num = 0;
+        if (num > item.max) num = item.max;
+        num = round2(num);
+        qd.scores[col][itemId] = num;
+        inputEl.value = String(num);
+      }
+      updateTotalsInDom();
+      saveAllLocal(true);
+    }
+
+    function updateNote(field, val) {
+      const rec = records[currentRecordId];
+      if (!rec) return;
+      rec.quarters[currentQuarter].notes[field] = val;
+      saveAllLocal(true);
+    }
+
+    function submitQuarterStage(newStatus) {
+      const rec = records[currentRecordId];
+      if (!rec) return;
+      rec.quarters[currentQuarter].status = newStatus;
+      document.getElementById('eval-status-tag').textContent = STATUS_LABELS[newStatus] || newStatus;
+      saveAllLocal(true);
+      toast(`Đã cập nhật trạng thái: ${STATUS_LABELS[newStatus]}.`);
+    }
+
+    /* =====================================================================
+       9. MINH CHỨNG (GIÁO VIÊN, TỔ TRƯỞNG, HIỆU TRƯỞNG ĐỀU ĐƯỢC UP)
+       ===================================================================== */
+    function openUploadModal(itemId) {
+      modalCriterionId = itemId;
+      const item = ITEM_MAP[itemId];
+      document.getElementById('up-criterion-label').textContent = item ? `Tiêu chí ${item.stt}: ${item.text}` : '';
+      document.getElementById('inp-ev-files').value = '';
+      document.getElementById('up-progress').textContent = '';
+      document.getElementById('modal-upload').classList.remove('hidden');
+    }
+
+    function openLinkModal(itemId) {
+      modalCriterionId = itemId;
+      const item = ITEM_MAP[itemId];
+      document.getElementById('lk-criterion-label').textContent = item ? `Tiêu chí ${item.stt}: ${item.text}` : '';
+      document.getElementById('inp-lk-name').value = '';
+      document.getElementById('inp-lk-url').value = '';
+      document.getElementById('modal-link').classList.remove('hidden');
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => {
+          const s = String(r.result || '');
+          resolve(s.includes(',') ? s.split(',')[1] : s);
+        };
+        r.onerror = () => reject(r.error);
+        r.readAsDataURL(file);
+      });
+    }
+
+    async function doUploadEvidenceFile() {
+      const inp = document.getElementById('inp-ev-files');
+      const files = Array.from(inp.files || []);
+      if (!files.length || !modalCriterionId) {
+        toast('Vui lòng chọn ít nhất một tệp minh chứng.');
+        return;
+      }
+
+      const rec = records[currentRecordId];
+      const qd = rec.quarters[currentQuarter];
+      if (!qd.evidence[modalCriterionId]) qd.evidence[modalCriterionId] = [];
+
+      const btn = document.getElementById('btn-do-upload');
+      const prog = document.getElementById('up-progress');
+      btn.disabled = true;
+
+      let uploadedDriveCount = 0;
+      let localOnlyCount = 0;
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        prog.textContent = `Đang xử lý tệp ${i + 1}/${files.length}: ${file.name}...`;
+        const fileId = 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+        const evObj = {
+          id: fileId,
+          type: 'file',
+          name: file.name,
+          mimeType: file.type || 'application/octet-stream',
+          size: file.size,
+          uploadedRole: currentUser.role,
+          uploadedBy: currentUser.name,
+          createdAt: new Date().toISOString(),
+          driveUrl: ''
+        };
+
+        try {
+          await saveBlobToIDB(fileId, file, { name: file.name, mimeType: evObj.mimeType });
+        } catch (e) {}
+
+        if (driveCfg.mode === 'gas' && driveCfg.gasUrl) {
+          if (file.size > 18 * 1024 * 1024) {
+            localOnlyCount++;
+            toast(`Tệp "${file.name}" lớn hơn 18MB (chỉ lưu cục bộ; hãy up lên Drive và dùng nút + Link).`);
+          } else {
+            try {
+              const b64 = await fileToBase64(file);
+              const d = await postGas({
+                action: 'uploadFile',
+                rootFolder: driveCfg.gasFolder || DEFAULT_ROOT_FOLDER,
+                dept: rec.dept || 'ToChuyenMon',
+                teacherName: rec.name || 'GiaoVien',
+                quarter: currentQuarter,
+                fileName: file.name,
+                mimeType: evObj.mimeType,
+                base64: b64
+              });
+              if (d && d.status === 'ok' && d.webViewLink) {
+                evObj.driveUrl = d.webViewLink;
+                uploadedDriveCount++;
+              } else {
+                localOnlyCount++;
+              }
+            } catch (e) {
+              localOnlyCount++;
+            }
+          }
+        } else {
+          localOnlyCount++;
+        }
+
+        qd.evidence[modalCriterionId].push(evObj);
+      }
+
+      btn.disabled = false;
+      closeModal('modal-upload');
+      const cell = document.getElementById('ev-cell-' + modalCriterionId);
+      if (cell) cell.innerHTML = renderEvidenceCellHtml(qd, modalCriterionId);
+      saveAllLocal(true);
+
+      if (uploadedDriveCount > 0 && localOnlyCount === 0) {
+        toast(`Đã tải ${uploadedDriveCount} minh chứng lên Google Drive.`);
+      } else if (uploadedDriveCount > 0) {
+        toast(`Đã tải ${uploadedDriveCount} tệp lên Drive và ${localOnlyCount} tệp lưu cục bộ.`);
+      } else {
+        toast(`Đã lưu ${files.length} minh chứng cục bộ.`);
+      }
+    }
+
+    function doAddEvidenceLink() {
+      const name = document.getElementById('inp-lk-name').value.trim();
+      const url = document.getElementById('inp-lk-url').value.trim();
+      if (!url || !/^https?:\/\//i.test(url)) {
+        toast('Vui lòng nhập đường dẫn hợp lệ (bắt đầu bằng https:// hoặc http://).');
+        return;
+      }
+      const rec = records[currentRecordId];
+      const qd = rec.quarters[currentQuarter];
+      if (!qd.evidence[modalCriterionId]) qd.evidence[modalCriterionId] = [];
+
+      qd.evidence[modalCriterionId].push({
+        id: 'lk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        type: 'link',
+        name: name || url,
+        driveUrl: url,
+        uploadedRole: currentUser.role,
+        uploadedBy: currentUser.name,
+        createdAt: new Date().toISOString()
+      });
+
+      closeModal('modal-link');
+      const cell = document.getElementById('ev-cell-' + modalCriterionId);
+      if (cell) cell.innerHTML = renderEvidenceCellHtml(qd, modalCriterionId);
+      saveAllLocal(true);
+      toast('Đã thêm liên kết minh chứng.');
+    }
+
+    function deleteEvidence(itemId, idx) {
+      const rec = records[currentRecordId];
+      const qd = rec.quarters[currentQuarter];
+      const list = qd.evidence[itemId];
+      if (!list || !list[idx]) return;
+      const ev = list[idx];
+      if (currentUser.role !== 'principal' && (ev.uploadedRole || 'teacher') !== currentUser.role) {
+        toast('Bạn chỉ có thể xóa minh chứng do vai trò của mình tải lên.');
+        return;
+      }
+      if (ev.type === 'file' && ev.id) deleteBlobFromIDB(ev.id);
+      list.splice(idx, 1);
+      const cell = document.getElementById('ev-cell-' + itemId);
+      if (cell) cell.innerHTML = renderEvidenceCellHtml(qd, itemId);
+      saveAllLocal(true);
+      toast('Đã xóa minh chứng.');
+    }
+
+    async function openEvidenceViewer(itemId, idx) {
+      const rec = records[currentRecordId];
+      const qd = rec.quarters[currentQuarter];
+      const ev = qd.evidence[itemId] && qd.evidence[itemId][idx];
+      if (!ev) return;
+
+      const titleEl = document.getElementById('viewer-title');
+      const bodyEl = document.getElementById('viewer-body');
+      const footEl = document.getElementById('viewer-foot');
+      const roleTag = ROLE_LABELS[ev.uploadedRole || 'teacher'] || 'Giáo viên';
+
+      titleEl.textContent = `[${roleTag}: ${ev.uploadedBy || ''}] ${ev.name}`;
+      bodyEl.innerHTML = '<div style="padding:18px;">Đang tải xem trước...</div>';
+      footEl.innerHTML = '';
+      document.getElementById('modal-viewer').classList.remove('hidden');
+
+      if (ev.type === 'link') {
+        bodyEl.innerHTML = `
+          <div style="padding:16px; text-align:left;">
+            <div style="font-weight:700; margin-bottom:6px;">${escapeHtml(ev.name)}</div>
+            <a href="${escapeHtml(ev.driveUrl)}" target="_blank" rel="noopener" style="word-break:break-all;">${escapeHtml(ev.driveUrl)}</a>
+          </div>
+        `;
+        footEl.innerHTML = `
+          <a href="${escapeHtml(ev.driveUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="text-decoration:none;">Mở liên kết</a>
+          <button type="button" class="btn btn-sm" onclick="closeViewer()">Đóng</button>
+        `;
+        return;
+      }
+
+      const blob = await getBlobFromIDB(ev.id);
+      if (!blob) {
+        if (ev.driveUrl) {
+          bodyEl.innerHTML = `<div style="padding:16px;">Tệp được lưu trên Google Drive. Bấm nút bên dưới để mở xem trực tiếp.</div>`;
+          footEl.innerHTML = `
+            <a href="${escapeHtml(ev.driveUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="text-decoration:none;">Mở trên Google Drive</a>
+            <button type="button" class="btn btn-sm" onclick="closeViewer()">Đóng</button>
+          `;
+        } else {
+          bodyEl.innerHTML = '<div style="padding:16px;">Không tìm thấy tệp cục bộ trên thiết bị này.</div>';
+          footEl.innerHTML = '<button type="button" class="btn btn-sm" onclick="closeViewer()">Đóng</button>';
+        }
+        return;
+      }
+
+      if (activeViewerUrl) URL.revokeObjectURL(activeViewerUrl);
+      activeViewerUrl = URL.createObjectURL(blob);
+      const mt = ev.mimeType || blob.type || '';
+
+      if (mt.startsWith('image/')) {
+        bodyEl.innerHTML = `<img src="${activeViewerUrl}" alt="${escapeHtml(ev.name)}" style="max-width:100%; max-height:66vh; border:1px solid var(--border);" />`;
+      } else if (mt.startsWith('video/')) {
+        bodyEl.innerHTML = `<video src="${activeViewerUrl}" controls style="max-width:100%; max-height:66vh;"></video>`;
+      } else if (mt === 'application/pdf') {
+        bodyEl.innerHTML = `<iframe src="${activeViewerUrl}" style="width:100%; height:66vh; border:1px solid var(--border);"></iframe>`;
+      } else {
+        bodyEl.innerHTML = `<div style="padding:20px;">Định dạng tệp không hỗ trợ xem trực tiếp trên trình duyệt.<br/><b>${escapeHtml(ev.name)}</b></div>`;
+      }
+
+      const driveBtn = ev.driveUrl
+        ? `<a href="${escapeHtml(ev.driveUrl)}" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;">Mở trên Drive</a>`
+        : '';
+      footEl.innerHTML = `
+        ${driveBtn}
+        <a href="${activeViewerUrl}" download="${escapeHtml(ev.name)}" class="btn btn-primary btn-sm" style="text-decoration:none;">Tải tệp xuống</a>
+        <button type="button" class="btn btn-sm" onclick="closeViewer()">Đóng</button>
+      `;
+    }
+
+    function closeViewer() {
+      if (activeViewerUrl) {
+        URL.revokeObjectURL(activeViewerUrl);
+        activeViewerUrl = null;
+      }
+      closeModal('modal-viewer');
+    }
+
+    /* =====================================================================
+       10. TỔNG HỢP 4 QUÝ, PHỤ LỤC II & DANH SÁCH GIÁO VIÊN
+       ===================================================================== */
+    function renderSummaryView() {
+      const rec = records[currentRecordId];
+      if (!rec) return;
+      document.getElementById('sum-title').textContent = `TỔNG HỢP 4 QUÝ & PHỤ LỤC II — ${rec.name.toUpperCase()} (${rec.dept})`;
+
+      const tbody = document.getElementById('summary-q-tbody');
+      tbody.innerHTML = QUARTERS.map(q => {
+        const sSelf = calcColumnResult(rec, q.id, 'self').total;
+        const sHead = calcColumnResult(rec, q.id, 'head').total;
+        const sCouncil = calcColumnResult(rec, q.id, 'council').total;
+        const official = getOfficialQuarterScore(rec, q.id);
+        const st = rec.quarters[q.id].status || 'draft';
+        return `
+          <tr>
+            <td style="font-weight:700;">${q.label}</td>
+            <td style="text-align:center;">${fmtNum(sSelf)}</td>
+            <td style="text-align:center;">${fmtNum(sHead)}</td>
+            <td style="text-align:center;">${fmtNum(sCouncil)}</td>
+            <td style="text-align:center; font-weight:700;">${fmtNum(official)}</td>
+            <td>${classifyScore(official)}</td>
+            <td><span class="tag">${STATUS_LABELS[st] || st}</span></td>
+            <td style="text-align:center;">
+              <button type="button" class="btn btn-xs" onclick="selectQuarter('${q.id}'); switchMainTab('eval');">Mở đợt</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const yr = calcYearlySummary(rec);
+      document.getElementById('sum-total-4q').textContent = `${fmtNum(yr.sum4)} / 400`;
+      document.getElementById('sum-avg-4q').textContent = `${fmtNum(yr.avg4)} / 100`;
+      document.getElementById('sum-final-year').textContent = `${fmtNum(yr.finalScore)} — ${classifyScore(yr.finalScore)}`;
+
+      const canEditPrincipal = currentUser.role === 'principal';
+      const canEditSelf = currentUser.role === 'teacher' || currentUser.role === 'principal';
+
+      const inpBonus = document.getElementById('inp-bonus');
+      const yrStr = document.getElementById('yr-str');
+      const yrWeak = document.getElementById('yr-weak');
+      const yrCmt = document.getElementById('yr-cmt');
+      const yrAct = document.getElementById('yr-act');
+
+      inpBonus.value = rec.yearly.bonus || 0;
+      yrStr.value = rec.yearly.strengths || '';
+      yrWeak.value = rec.yearly.weaknesses || '';
+      yrCmt.value = rec.yearly.councilComment || '';
+      yrAct.value = rec.yearly.councilAction || '';
+
+      inpBonus.disabled = !canEditPrincipal;
+      yrStr.disabled = !canEditSelf;
+      yrWeak.disabled = !canEditSelf;
+      yrCmt.disabled = !canEditPrincipal;
+      yrAct.disabled = !canEditPrincipal;
+    }
+
+    function updateYearly(field, value) {
+      const rec = records[currentRecordId];
+      if (!rec) return;
+      if (field === 'bonus') {
+        let b = parseFloat(value);
+        if (isNaN(b) || b < 0) b = 0;
+        if (b > 20) b = 20;
+        rec.yearly.bonus = round2(b);
+        const yr = calcYearlySummary(rec);
+        document.getElementById('sum-final-year').textContent = `${fmtNum(yr.finalScore)} — ${classifyScore(yr.finalScore)}`;
+      } else {
+        rec.yearly[field] = value;
+      }
+      saveAllLocal(true);
+    }
+
+    function renderList() {
+      const deptSel = document.getElementById('list-dept');
+      const allRecs = Object.values(records);
+      const depts = Array.from(new Set(allRecs.map(r => r.dept).filter(Boolean)));
+      const prevDept = deptSel.value || 'ALL';
+
+      if (currentUser.role === 'head') {
+        deptSel.innerHTML = `<option value="${escapeHtml(currentUser.dept)}">Tổ ${escapeHtml(currentUser.dept)}</option>`;
+        deptSel.value = currentUser.dept;
+        deptSel.disabled = true;
+      } else {
+        deptSel.disabled = false;
+        deptSel.innerHTML = `<option value="ALL">Tất cả các tổ</option>` + depts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+        deptSel.value = depts.includes(prevDept) ? prevDept : 'ALL';
+      }
+
+      const q = (document.getElementById('list-search').value || '').trim().toLowerCase();
+      const deptFilter = deptSel.value;
+
+      const filtered = allRecs.filter(r => {
+        if (currentUser.role === 'head' && r.dept !== currentUser.dept) return false;
+        if (deptFilter !== 'ALL' && r.dept !== deptFilter) return false;
+        if (q && !r.name.toLowerCase().includes(q) && !(r.dept || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('list-tbody');
+      tbody.innerHTML = filtered.map((r, i) => {
+        const yr = calcYearlySummary(r);
+        const duty = getDutyObj(r.dutyMode);
+        return `
+          <tr>
+            <td style="text-align:center;">${i + 1}</td>
+            <td style="font-weight:700;">${escapeHtml(r.name)}</td>
+            <td>${escapeHtml(r.dept || '')}</td>
+            <td style="font-size:12px;">${escapeHtml(duty.label)}</td>
+            <td style="text-align:center;">${fmtNum(yr.qScores.Q1)}</td>
+            <td style="text-align:center;">${fmtNum(yr.qScores.Q2)}</td>
+            <td style="text-align:center;">${fmtNum(yr.qScores.Q3)}</td>
+            <td style="text-align:center;">${fmtNum(yr.qScores.Q4)}</td>
+            <td style="text-align:center; font-weight:700;">${fmtNum(yr.finalScore)}</td>
+            <td>${classifyScore(yr.finalScore)}</td>
+            <td style="text-align:center;">
+              <button type="button" class="btn btn-primary btn-xs" onclick="openRecordFromList('${r.id}')">Mở phiếu</button>
+            </td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="11" style="text-align:center; padding:14px;">Chưa có dữ liệu viên chức.</td></tr>';
+    }
+
+    function openRecordFromList(recId) {
+      currentRecordId = recId;
+      switchMainTab('eval');
+    }
+
+    async function loadFromDriveQuiet(notify = false) {
+      if (driveCfg.mode !== 'gas' || !driveCfg.gasUrl) {
+        if (notify) toast('Chưa cấu hình Google Apps Script trong Trang Quản trị.');
+        return;
+      }
+      try {
+        const r = await fetch(`${driveCfg.gasUrl}?action=loadData&rootFolder=${encodeURIComponent(driveCfg.gasFolder || DEFAULT_ROOT_FOLDER)}`, { redirect: 'follow' });
+        const d = await r.json();
+        if (d && d.status !== 'empty' && d.status !== 'error' && typeof d === 'object') {
+          records = d;
+          ensureRecordsForAccounts();
+          saveAllLocal(false);
+          if (currentUser && !document.getElementById('app-screen').classList.contains('hidden')) {
+            if (currentMainTab === 'eval') renderEvalView();
+            if (currentMainTab === 'summary') renderSummaryView();
+            if (currentMainTab === 'list') renderList();
+          }
+          if (notify) toast('Đã cập nhật dữ liệu mới nhất từ Google Drive.');
+        } else if (notify) {
+          toast('Chưa có dữ liệu lưu trên Google Drive.');
+        }
+      } catch (e) {
+        if (notify) toast('Không thể tải dữ liệu từ Google Drive.');
+      }
+    }
+
+    /* =====================================================================
+       11. TRANG QUẢN TRỊ: ĐĂNG NHẬP, TÀI KHOẢN & GOOGLE DRIVE
+       ===================================================================== */
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      ACCOUNTS = loadAccounts();
+      driveCfg = loadDriveCfg();
+      const u = document.getElementById('adm-user').value.trim();
+      const p = document.getElementById('adm-pass').value.trim();
+      const err = document.getElementById('adm-err');
+      const btn = document.getElementById('btn-adm-login');
+
+      if (driveCfg.mode === 'gas' && driveCfg.gasUrl) {
+        if (btn) { btn.disabled = true; btn.textContent = 'Đang xác thực...'; }
+        try {
+          const res = await postGas({
+            action: 'adminLogin',
+            rootFolder: driveCfg.gasFolder || DEFAULT_ROOT_FOLDER,
+            username: u,
+            password: p
+          });
+          if (btn) { btn.disabled = false; btn.textContent = 'Đăng nhập Quản trị'; }
+          if (res && res.status === 'ok' && Array.isArray(res.accounts)) {
+            ACCOUNTS = res.accounts;
+            localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(ACCOUNTS));
+            err.classList.add('hidden');
+            sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ u, p }));
+            enterAdmin();
+            toast('Đăng nhập Quản trị (Online) thành công.');
+            return;
+          }
+          if (res && res.status === 'unauthorized') {
+            err.textContent = 'Tài khoản hoặc mật khẩu quản trị không đúng.';
+            err.classList.remove('hidden');
+            return;
+          }
+        } catch (netErr) {
+          if (btn) { btn.disabled = false; btn.textContent = 'Đăng nhập Quản trị'; }
+        }
+      }
+
+      const validPrincipal = ACCOUNTS.find(a => a.role === 'principal' && a.username === u && a.pass === p);
+      const validFallbackAdmin = (u === 'admin' && p === 'admin123');
+
+      if (!validPrincipal && !validFallbackAdmin) {
+        err.textContent = 'Tài khoản hoặc mật khẩu quản trị không đúng.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      err.classList.add('hidden');
+      sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ u, p }));
+      enterAdmin();
+      toast('Đăng nhập Trang Quản trị thành công.');
+    }
+
+    function enterAdmin() {
+      ACCOUNTS = loadAccounts();
+      driveCfg = loadDriveCfg();
+      showOnlyScreen('admin-app');
+      renderAccountsTable();
+      renderDriveForm();
+      switchAdminTab('accounts');
+    }
+
+    function adminLogout() {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      document.getElementById('adm-pass').value = '';
+      if (currentUser && currentUser.role === 'principal') {
+        sessionStorage.removeItem(SESSION_KEY);
+        currentUser = null;
+      }
+      setLoginPortal('admin');
+      showOnlyScreen('login-screen');
+    }
+
+    function switchAdminTab(tab) {
+      ['accounts', 'drive'].forEach(t => {
+        document.getElementById('aview-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('atab-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'accounts') renderAccountsTable();
+      if (tab === 'drive') renderDriveForm();
+    }
+
+    function renderAccountsTable() {
+      const q = (document.getElementById('acc-search').value || '').trim().toLowerCase();
+      const roleF = document.getElementById('acc-role-filter').value || 'ALL';
+
+      const rows = ACCOUNTS
+        .map((acc, idx) => ({ acc, idx }))
+        .filter(({ acc }) => {
+          if (roleF !== 'ALL' && acc.role !== roleF) return false;
+          if (q && !acc.username.toLowerCase().includes(q) && !acc.name.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+      document.getElementById('acc-count-tag').textContent = `${rows.length} tài khoản`;
+
+      const tbody = document.getElementById('accounts-tbody');
+      tbody.innerHTML = rows.map(({ acc, idx }, n) => `
+        <tr>
+          <td style="text-align:center;">${n + 1}</td>
+          <td style="font-family:Consolas,monospace; font-weight:700;">${escapeHtml(acc.username)}</td>
+          <td style="font-weight:600;">${escapeHtml(acc.name)}</td>
+          <td><span class="tag">${ROLE_LABELS[acc.role] || acc.role}</span></td>
+          <td>${escapeHtml(acc.dept || '')}</td>
+          <td>${escapeHtml(acc.code || '')}</td>
+          <td>
+            <div class="pass-inline">
+              <input id="pass-row-${idx}" type="password" class="pass-input" value="${escapeHtml(acc.pass || '')}" />
+              <button type="button" id="pass-btn-${idx}" class="btn btn-xs" onclick="togglePassVis(${idx})">Hiện</button>
+              <button type="button" class="btn btn-primary btn-xs" onclick="saveRowPassword(${idx})">Lưu MK</button>
+            </div>
+          </td>
+          <td style="text-align:center;">
+            <button type="button" class="btn btn-xs" onclick="openAccountModal(${idx})">Sửa</button>
+            <button type="button" class="btn btn-xs" onclick="requestDeleteAccount(${idx})">Xóa</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="8" style="text-align:center; padding:14px;">Không tìm thấy tài khoản phù hợp.</td></tr>';
+    }
+
+    function togglePassVis(idx) {
+      const inp = document.getElementById('pass-row-' + idx);
+      const btn = document.getElementById('pass-btn-' + idx);
+      if (!inp) return;
+      const show = (inp.type === 'password');
+      inp.type = show ? 'text' : 'password';
+      if (btn) btn.textContent = show ? 'Ẩn' : 'Hiện';
+    }
+
+    function saveRowPassword(idx) {
+      const inp = document.getElementById('pass-row-' + idx);
+      if (!inp || !ACCOUNTS[idx]) return;
+      const newPass = inp.value.trim();
+      if (!newPass) { toast('Mật khẩu không được để trống.'); return; }
+      ACCOUNTS[idx].pass = newPass;
+      const creds = getAdminCreds();
+      if (creds && creds.u === ACCOUNTS[idx].username) {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ u: creds.u, p: newPass }));
+      }
+      persistAccounts(true);
+      toast(`Đã đổi mật khẩu cho tài khoản ${ACCOUNTS[idx].username}.`);
+    }
+
+    function openAccountModal(idx = -1) {
+      document.getElementById('m-acc-index').value = String(idx);
+      const isEdit = idx >= 0 && ACCOUNTS[idx];
+      document.getElementById('m-acc-title').textContent = isEdit ? 'Chỉnh sửa tài khoản' : 'Thêm tài khoản mới';
+
+      const acc = isEdit ? ACCOUNTS[idx] : { username: '', pass: '123456', name: '', role: 'teacher', dept: 'Tin học', code: 'V.07.05.15' };
+      document.getElementById('m-acc-user').value = acc.username || '';
+      document.getElementById('m-acc-user').disabled = Boolean(isEdit);
+      document.getElementById('m-acc-pass').value = acc.pass || '';
+      document.getElementById('m-acc-name').value = acc.name || '';
+      document.getElementById('m-acc-role').value = acc.role || 'teacher';
+      const deptSel = document.getElementById('m-acc-dept');
+      if (acc.dept && !Array.from(deptSel.options).some(o => o.value === acc.dept)) {
+        const opt = document.createElement('option');
+        opt.value = acc.dept;
+        opt.textContent = acc.dept;
+        deptSel.appendChild(opt);
+      }
+      deptSel.value = acc.dept || 'Tin học';
+      document.getElementById('m-acc-code').value = acc.code || 'V.07.05.15';
+      document.getElementById('modal-acc').classList.remove('hidden');
+    }
+
+    function saveAccountModal() {
+      const idx = parseInt(document.getElementById('m-acc-index').value, 10);
+      const username = document.getElementById('m-acc-user').value.trim();
+      const pass = document.getElementById('m-acc-pass').value.trim();
+      const name = document.getElementById('m-acc-name').value.trim();
+      const role = document.getElementById('m-acc-role').value;
+      const dept = document.getElementById('m-acc-dept').value;
+      const code = document.getElementById('m-acc-code').value.trim() || 'V.07.05.15';
+
+      if (!username || !pass || !name) {
+        toast('Vui lòng nhập đầy đủ tên đăng nhập, mật khẩu và họ tên.');
+        return;
+      }
+
+      if (idx >= 0 && ACCOUNTS[idx]) {
+        ACCOUNTS[idx] = Object.assign({}, ACCOUNTS[idx], { pass, name, role, dept, code });
+        if (role === 'teacher' && !ACCOUNTS[idx].recordId) ACCOUNTS[idx].recordId = username;
+        const recKey = ACCOUNTS[idx].recordId || ACCOUNTS[idx].ownRecordId;
+        if (recKey && records[recKey]) {
+          records[recKey].name = name;
+          records[recKey].dept = dept;
+          records[recKey].code = code;
+          saveAllLocal(false);
+        }
+      } else {
+        if (ACCOUNTS.some(a => a.username === username)) {
+          toast('Tên đăng nhập đã tồn tại.');
+          return;
+        }
+        const item = { username, pass, role, name, dept, code };
+        if (role === 'teacher') item.recordId = username;
+        ACCOUNTS.push(item);
+      }
+
+      persistAccounts(true);
+      closeModal('modal-acc');
+      renderAccountsTable();
+      toast('Đã lưu thông tin tài khoản.');
+    }
+
+    function requestDeleteAccount(idx) {
+      if (!ACCOUNTS[idx]) return;
+      if (ACCOUNTS[idx].role === 'principal' && ACCOUNTS.filter(a => a.role === 'principal').length <= 1) {
+        toast('Không thể xóa tài khoản Hiệu trưởng duy nhất.');
+        return;
+      }
+      pendingDeleteIndex = idx;
+      document.getElementById('del-msg').textContent = `Bạn có chắc chắn muốn xóa tài khoản "${ACCOUNTS[idx].username}" (${ACCOUNTS[idx].name})?`;
+      document.getElementById('modal-del').classList.remove('hidden');
+    }
+
+    function confirmDeleteAccount() {
+      if (pendingDeleteIndex >= 0 && ACCOUNTS[pendingDeleteIndex]) {
+        const removed = ACCOUNTS.splice(pendingDeleteIndex, 1)[0];
+        persistAccounts(true);
+        renderAccountsTable();
+        toast(`Đã xóa tài khoản ${removed.username}.`);
+      }
+      pendingDeleteIndex = -1;
+      closeModal('modal-del');
+    }
+
+    function renderDriveForm() {
+      document.getElementById('cfg-gas-url').value = driveCfg.gasUrl || '';
+      document.getElementById('cfg-gas-folder').value = driveCfg.gasFolder || DEFAULT_ROOT_FOLDER;
+      const codeView = document.getElementById('gas-code-view');
+      if (codeView) codeView.value = GAS_CODE_SOURCE;
+      const lb = {
+        local: 'Đang dùng: Lưu cục bộ (IndexedDB)',
+        gas: 'Đang dùng: Google Apps Script'
+      };
+      document.getElementById('drive-cfg-badge').textContent = lb[driveCfg.mode] || lb.local;
+    }
+
+    function saveDriveConfig(mode) {
+      driveCfg.mode = mode;
+      if (mode === 'gas') {
+        const url = document.getElementById('cfg-gas-url').value.trim();
+        const folder = document.getElementById('cfg-gas-folder').value.trim() || DEFAULT_ROOT_FOLDER;
+        if (!url) { toast('Vui lòng nhập URL Web App Google Apps Script.'); return; }
+        if (!/^https:\/\/script\.google\.com\/.+\/exec(\?.*)?$/i.test(url)) {
+          toast('URL Web App phải bắt đầu bằng https://script.google.com/... và kết thúc bằng /exec.');
+          return;
+        }
+        driveCfg.gasUrl = url;
+        driveCfg.gasFolder = folder;
+      }
+      persistDriveCfg();
+      renderDriveForm();
+      toast(mode === 'gas' ? 'Đã lưu và kích hoạt Google Drive cho toàn hệ thống.' : 'Đã chuyển sang chế độ lưu cục bộ.');
+    }
+
+    async function testGasConnection() {
+      const url = document.getElementById('cfg-gas-url').value.trim();
+      const folder = document.getElementById('cfg-gas-folder').value.trim() || DEFAULT_ROOT_FOLDER;
+      if (!url) { toast('Vui lòng nhập URL Web App trước khi kiểm tra.'); return; }
+      if (!/^https:\/\/script\.google\.com\/.+\/exec(\?.*)?$/i.test(url)) {
+        toast('URL không đúng định dạng (cần kết thúc bằng /exec).');
+        return;
+      }
+      const btn = document.getElementById('btn-test-gas');
+      if (btn) { btn.disabled = true; btn.textContent = 'Đang kiểm tra...'; }
+      try {
+        const r = await fetch(`${url}?action=ping&rootFolder=${encodeURIComponent(folder)}`, { redirect: 'follow' });
+        const d = await r.json();
+        if (d && d.status === 'ok') {
+          toast(`Kết nối thành công tới thư mục Drive: ${d.folder || folder}`);
+        } else {
+          toast('Kết nối thất bại: ' + ((d && d.message) || 'Phản hồi không hợp lệ.'));
+        }
+      } catch (e) {
+        toast('Không thể kết nối tới Apps Script. Hãy kiểm tra quyền truy cập "Bất kỳ ai (Anyone)".');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Kiểm tra kết nối'; }
+      }
+    }
+
+    function copyGasCode() {
+      try {
+        const codeView = document.getElementById('gas-code-view');
+        if (codeView) {
+          codeView.focus();
+          codeView.select();
+          codeView.setSelectionRange(0, codeView.value.length);
+          if (document.execCommand('copy')) {
+            toast('Đã sao chép mã Code.gs.');
+            return;
+          }
+        }
+        const ok = copyTextFallback(GAS_CODE_SOURCE);
+        toast(ok ? 'Đã sao chép mã Code.gs.' : 'Vui lòng bôi đen trong khung Mã Code.gs và nhấn Ctrl+C.');
+      } catch (e) {
+        toast('Vui lòng bôi đen trong khung Mã Code.gs và nhấn Ctrl+C.');
+      }
+    }
+
+    async function syncAccountsToDrive() {
+      if (driveCfg.mode !== 'gas' || !driveCfg.gasUrl) {
+        toast('Vui lòng lưu URL Web App Google Apps Script trước.');
+        return;
+      }
+      const creds = getAdminCreds();
+      try {
+        const d = await postGas({
+          action: 'saveAccounts',
+          rootFolder: driveCfg.gasFolder || DEFAULT_ROOT_FOLDER,
+          adminUser: creds ? creds.u : '',
+          adminPass: creds ? creds.p : '',
+          accounts: ACCOUNTS
+        });
+        if (d && d.status === 'ok') toast('Đã đồng bộ danh sách tài khoản & mật khẩu lên Google Drive.');
+        else if (d && d.status === 'unauthorized') toast('Không có quyền cập nhật. Hãy đăng nhập lại bằng tài khoản Hiệu trưởng.');
+        else toast('Đồng bộ thất bại.');
+      } catch (e) {
+        toast('Lỗi kết nối khi đẩy danh sách tài khoản lên Drive.');
+      }
+    }
+
+    async function syncAllToDrive() {
+      if (driveCfg.mode !== 'gas' || !driveCfg.gasUrl) {
+        toast('Vui lòng lưu URL Web App Google Apps Script trước.');
+        return;
+      }
+      const creds = getAdminCreds();
+      try {
+        const rAcc = await postGas({
+          action: 'saveAccounts',
+          rootFolder: driveCfg.gasFolder || DEFAULT_ROOT_FOLDER,
+          adminUser: creds ? creds.u : '',
+          adminPass: creds ? creds.p : '',
+          accounts: ACCOUNTS
+        });
+        if (rAcc && rAcc.status === 'unauthorized') {
+          toast('Phiên quản trị chưa hợp lệ trên máy chủ. Hãy đăng nhập lại.');
+          return;
+        }
+        await postGas({
+          action: 'saveData',
+          rootFolder: driveCfg.gasFolder || DEFAULT_ROOT_FOLDER,
+          records
+        });
+        toast('Đã đồng bộ tài khoản, mật khẩu và dữ liệu 4 quý lên Google Drive.');
+      } catch (e) {
+        toast('Lỗi kết nối khi đồng bộ lên Google Drive.');
+      }
+    }
+
+    async function loadAllFromDrive() {
+      const url = (driveCfg.gasUrl || document.getElementById('cfg-gas-url').value || '').trim();
+      const folder = (driveCfg.gasFolder || document.getElementById('cfg-gas-folder').value || DEFAULT_ROOT_FOLDER).trim();
+      if (!url) { toast('Vui lòng nhập và lưu URL Web App trước.'); return; }
+      const creds = getAdminCreds();
+      try {
+        if (creds) {
+          const dAcc = await postGas({
+            action: 'adminLogin',
+            rootFolder: folder,
+            username: creds.u,
+            password: creds.p
+          }, url);
+          if (dAcc && dAcc.status === 'ok' && Array.isArray(dAcc.accounts) && dAcc.accounts.length) {
+            ACCOUNTS = dAcc.accounts;
+            localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(ACCOUNTS));
+            renderAccountsTable();
+          }
+        }
+        const rDat = await fetch(`${url}?action=loadData&rootFolder=${encodeURIComponent(folder)}`, { redirect: 'follow' });
+        const dDat = await rDat.json();
+        if (dDat && dDat.status !== 'empty' && dDat.status !== 'error' && typeof dDat === 'object') {
+          records = dDat;
+          ensureRecordsForAccounts();
+          saveAllLocal(false);
+        }
+        toast('Đã tải lại dữ liệu & tài khoản từ Google Drive.');
+      } catch (e) {
+        toast('Lỗi khi tải dữ liệu từ Google Drive.');
+      }
+    }
+
+    function copyShareLink() {
+      const url = (driveCfg.gasUrl || document.getElementById('cfg-gas-url').value || '').trim();
+      const folder = (driveCfg.gasFolder || document.getElementById('cfg-gas-folder').value || DEFAULT_ROOT_FOLDER).trim();
+      if (!url) {
+        toast('Vui lòng nhập và lưu URL Web App Google Apps Script trước.');
+        return;
+      }
+      const base = location.origin + location.pathname;
+      const shareUrl = `${base}?gas=${encodeURIComponent(url)}&folder=${encodeURIComponent(folder)}`;
+      try {
+        const ok = copyTextFallback(shareUrl);
+        toast(ok ? 'Đã sao chép Link Online tự kết nối Google Drive.' : 'Không thể sao chép link.');
+      } catch (e) {
+        toast('Không thể sao chép link.');
+      }
+    }
+
+    function exportFullConfigJSON() {
+      const full = { driveCfg, accounts: ACCOUNTS, records };
+      const blob = new Blob([JSON.stringify(full, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'KPI_THPT_HongNgu3_Full_Backup.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      toast('Đã xuất tệp sao lưu (.json).');
+    }
+
+    function importFullConfigJSON(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (d.driveCfg) { driveCfg = d.driveCfg; persistDriveCfg(); }
+          if (Array.isArray(d.accounts) && d.accounts.length) { ACCOUNTS = d.accounts; persistAccounts(true); }
+          if (d.records && typeof d.records === 'object') {
+            records = d.records;
+            ensureRecordsForAccounts();
+            saveAllLocal(false);
+          }
+          renderAccountsTable();
+          renderDriveForm();
+          toast('Đã khôi phục cấu hình & dữ liệu thành công.');
+        } catch (err) {
+          toast('Tệp JSON không hợp lệ.');
+        }
+      };
+      r.readAsText(f);
+      e.target.value = '';
+    }
+
+    /* =====================================================================
+       12. IN PHIẾU CHUẨN A4 (PHỤ LỤC I & PHỤ LỤC II)
+       ===================================================================== */
+    function printDoc(type) {
+      const rec = records[currentRecordId];
+      if (!rec) return;
+      const area = document.getElementById('print-area');
+      const today = new Date();
+      const dateStr = `Đồng Tháp, ngày ${today.getDate()} tháng ${today.getMonth() + 1} năm ${today.getFullYear()}`;
+
+      if (type === 'p1') {
+        const qMeta = QUARTERS.find(q => q.id === currentQuarter) || QUARTERS[0];
+        const qd = rec.quarters[currentQuarter];
+        const duty = getDutyObj(rec.dutyMode);
+        const rSelf = calcColumnResult(rec, currentQuarter, 'self');
+        const rHead = calcColumnResult(rec, currentQuarter, 'head');
+        const rCouncil = calcColumnResult(rec, currentQuarter, 'council');
+
+        const trs = [];
+        KPI_SECTIONS.forEach(sec => {
+          if (sec.code.startsWith('II.') && !duty.sections.includes(sec.code)) return;
+          trs.push(`<tr><td style="text-align:center;font-weight:bold;">${sec.code}</td><td style="font-weight:bold;">${escapeHtml(sec.title)}</td><td style="text-align:center;font-weight:bold;">${fmtNum(sec.max)}</td><td style="text-align:center;font-weight:bold;">${fmtNum(rSelf.secTotals[sec.code] || 0)}</td><td style="text-align:center;font-weight:bold;">${fmtNum(rHead.secTotals[sec.code] || 0)}</td><td style="text-align:center;font-weight:bold;">${fmtNum(rCouncil.secTotals[sec.code] || 0)}</td><td></td></tr>`);
+          sec.subgroups.forEach(sg => {
+            sg.items.forEach(it => {
+              const evNames = ((qd.evidence && qd.evidence[it.id]) || []).map(x => x.name).join('; ');
+              trs.push(`<tr><td style="text-align:center;">${it.stt}</td><td>${escapeHtml(it.text)}</td><td style="text-align:center;">${fmtNum(it.max)}</td><td style="text-align:center;">${qd.scores.self[it.id] ?? ''}</td><td style="text-align:center;">${qd.scores.head[it.id] ?? ''}</td><td style="text-align:center;">${qd.scores.council[it.id] ?? ''}</td><td style="font-size:9pt;">${escapeHtml(evNames)}</td></tr>`);
+            });
+          });
+        });
+
+        area.innerHTML = `
+          <table class="no-border">
+            <tr>
+              <td style="width:45%; text-align:center;">SỞ GD&amp;ĐT TỈNH ĐỒNG THÁP<br/><b>TRƯỜNG THPT HỒNG NGỰ 3</b><br/>-----------------------</td>
+              <td style="width:55%; text-align:center;"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br/><b>Độc lập - Tự do - Hạnh phúc</b><br/>-----------------------</td>
+            </tr>
+          </table>
+          <div style="text-align:center; font-weight:bold; font-size:13pt; margin:10px 0 4px;">PHIẾU TỰ ĐÁNH GIÁ, CHẤM ĐIỂM VIÊN CHỨC</div>
+          <div style="text-align:center; margin-bottom:8px;">Năm học: 2026 – 2027 &nbsp;&nbsp;|&nbsp;&nbsp; Đánh giá: ${escapeHtml(qMeta.label)}</div>
+          <div style="margin-bottom:6px;">Họ và tên: <b>${escapeHtml(rec.name)}</b> &nbsp;&nbsp; Mã chức danh: <b>${escapeHtml(rec.code)}</b> &nbsp;&nbsp; Tổ: <b>${escapeHtml(rec.dept)}</b></div>
+          <div style="margin-bottom:6px;">Nhiệm vụ đảm nhận: ${escapeHtml(duty.label)}</div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px;">STT</th>
+                <th>LĨNH VỰC VÀ TIÊU CHÍ ĐÁNH GIÁ</th>
+                <th style="width:46px;">Tối đa</th>
+                <th style="width:52px;">Cá nhân</th>
+                <th style="width:52px;">Tổ ĐG</th>
+                <th style="width:52px;">Hội đồng</th>
+                <th style="width:110px;">Minh chứng</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${trs.join('')}
+              <tr>
+                <td colspan="2" style="font-weight:bold;">TỔNG ĐIỂM ĐÁNH GIÁ (I + II)</td>
+                <td style="text-align:center; font-weight:bold;">100</td>
+                <td style="text-align:center; font-weight:bold;">${fmtNum(rSelf.total)}</td>
+                <td style="text-align:center; font-weight:bold;">${fmtNum(rHead.total)}</td>
+                <td style="text-align:center; font-weight:bold;">${fmtNum(rCouncil.total)}</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top:8px;">Tự nhận xếp loại: <b>${classifyScore(rSelf.total)}</b></div>
+          <div>Tổ đề xuất: ${escapeHtml(qd.notes.headProposal || classifyScore(rHead.total))}</div>
+          <div style="text-align:right; font-style:italic; margin:10px 0 6px;">${dateStr}</div>
+          <table class="no-border">
+            <tr>
+              <td style="width:33%; text-align:center;"><b>HỘI ĐỒNG THI ĐUA - ĐÁNH GIÁ</b></td>
+              <td style="width:33%; text-align:center;"><b>TỔ TRƯỞNG DUYỆT</b></td>
+              <td style="width:34%; text-align:center;"><b>NGƯỜI TỰ ĐÁNH GIÁ</b><br/><br/><br/>${escapeHtml(rec.name)}</td>
+            </tr>
+          </table>
+        `;
+      } else {
+        const yr = calcYearlySummary(rec);
+        const cls = classifyScore(yr.finalScore);
+        const box = label => cls === label ? '[X]' : '[  ]';
+
+        area.innerHTML = `
+          <div style="text-align:right; font-weight:bold; margin-bottom:4px;">PHỤ LỤC II</div>
+          <table class="no-border">
+            <tr>
+              <td style="width:45%; text-align:center;">SỞ GD&amp;ĐT TỈNH ĐỒNG THÁP<br/><b>TRƯỜNG THPT HỒNG NGỰ 3</b><br/>-----------------------</td>
+              <td style="width:55%; text-align:center;"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br/><b>Độc lập - Tự do - Hạnh phúc</b><br/>-----------------------</td>
+            </tr>
+          </table>
+          <div style="text-align:center; font-weight:bold; font-size:13pt; margin:12px 0 4px;">PHIẾU XẾP LOẠI CHẤT LƯỢNG VIÊN CHỨC</div>
+          <div style="text-align:center; margin-bottom:10px;">Năm học: 2026 – 2027</div>
+          <p>Họ và tên: <b>${escapeHtml(rec.name)}</b></p>
+          <p>Chức vụ, chức danh: <b>${escapeHtml(rec.code)}</b></p>
+          <p>Đơn vị công tác: <b>Trường THPT Hồng Ngự 3 - Tổ: ${escapeHtml(rec.dept)}</b></p>
+          <p style="font-weight:bold; margin-top:10px;">I. TỔNG HỢP KẾT QUẢ THEO DÕI, ĐÁNH GIÁ</p>
+          <p>1. Tổng điểm 4 quý trong năm: <b>${fmtNum(yr.sum4)}</b> điểm (Quý I: ${fmtNum(yr.qScores.Q1)}đ | Quý II: ${fmtNum(yr.qScores.Q2)}đ | Quý III: ${fmtNum(yr.qScores.Q3)}đ | Quý IV: ${fmtNum(yr.qScores.Q4)}đ)</p>
+          <p>2. Điểm bình quân 4 quý: <b>${fmtNum(yr.avg4)}</b> điểm | Điểm thưởng: <b>${fmtNum(yr.bonus)}</b> điểm</p>
+          <p>3. Tổng điểm xếp loại năm học: <b>${fmtNum(yr.finalScore)}</b> điểm</p>
+          <p>4. Ưu điểm: ${escapeHtml(rec.yearly.strengths || '................................................................................................................')}</p>
+          <p>5. Hạn chế: ${escapeHtml(rec.yearly.weaknesses || '................................................................................................................')}</p>
+          <p style="font-weight:bold; margin-top:10px;">II. VIÊN CHỨC TỰ ĐÁNH GIÁ, XẾP LOẠI CHẤT LƯỢNG</p>
+          <p>${box('Hoàn thành xuất sắc nhiệm vụ')} Hoàn thành xuất sắc nhiệm vụ &nbsp;&nbsp;&nbsp; ${box('Hoàn thành tốt nhiệm vụ')} Hoàn thành tốt nhiệm vụ</p>
+          <p>${box('Hoàn thành nhiệm vụ')} Hoàn thành nhiệm vụ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${box('Không hoàn thành nhiệm vụ')} Không hoàn thành nhiệm vụ</p>
+          <p style="font-weight:bold; margin-top:10px;">III. KẾT QUẢ XẾP LOẠI CHẤT LƯỢNG VIÊN CHỨC CỦA CẤP CÓ THẨM QUYỀN</p>
+          <p>${box('Hoàn thành xuất sắc nhiệm vụ')} Hoàn thành xuất sắc nhiệm vụ &nbsp;&nbsp;&nbsp; ${box('Hoàn thành tốt nhiệm vụ')} Hoàn thành tốt nhiệm vụ</p>
+          <p>${box('Hoàn thành nhiệm vụ')} Hoàn thành nhiệm vụ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${box('Không hoàn thành nhiệm vụ')} Không hoàn thành nhiệm vụ</p>
+          <p style="font-weight:bold; margin-top:10px;">IV. Ý KIẾN NHẬN XÉT CỦA CẤP CÓ THẨM QUYỀN VÀ ĐỀ XUẤT PHƯƠNG ÁN XỬ LÝ</p>
+          <p>1. Ý kiến nhận xét của Cấp có thẩm quyền (Hiệu trưởng / Cấp ủy): ${escapeHtml(rec.yearly.councilComment || '................................................................')}</p>
+          <p>2. Đề xuất phương án xử lý: ${escapeHtml(rec.yearly.councilAction || '................................................................')}</p>
+          <table class="no-border" style="margin-top:16px;">
+            <tr>
+              <td style="width:50%; text-align:center;"><i>${dateStr}</i><br/><b>VIÊN CHỨC TỰ XẾP LOẠI</b><br/><i>(Ký tên, ghi rõ họ tên)</i><br/><br/><br/><b>${escapeHtml(rec.name)}</b></td>
+              <td style="width:50%; text-align:center;"><i>${dateStr}</i><br/><b>HIỆU TRƯỞNG</b><br/><i>(Ký tên, đóng dấu, ghi rõ họ tên)</i><br/><br/><br/><b>Nguyễn Sơn Tùng</b></td>
+            </tr>
+          </table>
+        `;
+      }
+
+      window.print();
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    /* =====================================================================
+       13. KHỞI CHẠY & ĐỒNG BỘ GIỮA CÁC TAB TRÌNH DUYỆT
+       ===================================================================== */
+    window.addEventListener('storage', e => {
+      if (e.key === ACCOUNTS_KEY) { ACCOUNTS = loadAccounts(); ensureRecordsForAccounts(); renderAccountsTable(); }
+      if (e.key === DRIVE_KEY) { driveCfg = loadDriveCfg(); updateDriveBadge(); renderDriveForm(); }
+      if (e.key === STORE_KEY) {
+        records = loadRecords();
+        ensureRecordsForAccounts();
+        if (currentUser && !document.getElementById('app-screen').classList.contains('hidden')) {
+          if (currentMainTab === 'eval') renderEvalView();
+          if (currentMainTab === 'summary') renderSummaryView();
+          if (currentMainTab === 'list') renderList();
+        }
+      }
+    });
+
+    if (syncChannel) {
+      syncChannel.onmessage = () => {
+        ACCOUNTS = loadAccounts();
+        driveCfg = loadDriveCfg();
+        records = loadRecords();
+        ensureRecordsForAccounts();
+        updateDriveBadge();
+        if (!document.getElementById('admin-app').classList.contains('hidden')) {
+          renderAccountsTable();
+          renderDriveForm();
+        }
+        if (currentUser && !document.getElementById('app-screen').classList.contains('hidden')) {
+          if (currentMainTab === 'eval') renderEvalView();
+          if (currentMainTab === 'summary') renderSummaryView();
+          if (currentMainTab === 'list') renderList();
+        }
+      };
+    }
+
+    window.onload = async function () {
+      ACCOUNTS = loadAccounts();
+      driveCfg = loadDriveCfg();
+      records = loadRecords();
+
+      // Tự nhận cấu hình Google Drive từ đường dẫn Online (?gas=...&folder=...)
+      try {
+        const sp = new URLSearchParams(location.search);
+        const gasParam = sp.get('gas');
+        if (gasParam && /^https:\/\/script\.google\.com\/.+\/exec(\?.*)?$/i.test(gasParam)) {
+          driveCfg = {
+            mode: 'gas',
+            gasUrl: gasParam,
+            gasFolder: sp.get('folder') || DEFAULT_ROOT_FOLDER
+          };
+          persistDriveCfg();
+          toast('Đã tự động kết nối Google Drive của nhà trường.');
+          if (history && history.replaceState) {
+            history.replaceState(null, '', location.pathname);
+          }
+        }
+      } catch (e) {}
+
+      ensureRecordsForAccounts();
+
+      // Khôi phục phiên đăng nhập gần nhất nếu người dùng tải lại trang
+      try {
+        const sessRaw = sessionStorage.getItem(SESSION_KEY);
+        if (sessRaw) {
+          const sess = JSON.parse(sessRaw);
+          if (sess && sess.username && sess.role) {
+            currentUser = sess;
+            await enterApp();
+            return;
+          }
+        }
+        if (getAdminCreds()) {
+          enterAdmin();
+          return;
+        }
+      } catch (e) {}
+
+      setLoginPortal('eval');
+      showOnlyScreen('login-screen');
+    };
+  </script>
+</body>
+</html>
